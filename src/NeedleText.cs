@@ -17,14 +17,14 @@ namespace PikselytMod
         private static void Postfix(ref string __result)
         {
             if (!Enabled || string.IsNullOrEmpty(__result)) return;
-            __result += "\n\n" + (Polish() ? "Obrażenia: " : "Damage: ") + Line(Levels(), PlayerData.instance.nailDamage);
+            __result += "\n\n" + (Polish() ? "Obrażenia: " : "Damage: ") + Line(Levels(), PlayerData.instance.nailUpgrades);
         }
 
         internal static string Line(int[] values, int current) =>
-            string.Join(Dim + " / " + End, values.Select(v => v == current ? v.ToString() : Dim + v + End).ToArray());
+            string.Join(Dim + " / " + End, values.Select((v, i) => i == current ? v.ToString() : Dim + v + End).ToArray());
 
         /// <summary>Wartości podaje sama gra. Pyta o nie pusty, osobny obiekt PlayerData, więc zapis gracza jest nietknięty.</summary>
-        private static int[] Levels()
+        internal static int[] Levels()
         {
             if (levels != null) return levels;
             var blank = (PlayerData)FormatterServices.GetUninitializedObject(typeof(PlayerData));
@@ -38,7 +38,7 @@ namespace PikselytMod
             return levels = found.ToArray();
         }
 
-        private static bool Polish() => Chainloader.PluginInfos.TryGetValue("pikselyt.silksong.pl", out var info) && (object)info.Instance != null
+        internal static bool Polish() => Chainloader.PluginInfos.TryGetValue("pikselyt.silksong.pl", out var info) && (object)info.Instance != null
             && info.Instance.Config.TryGetEntry<bool>("Spolszczenie", "Wlaczone", out var on) && on.Value;
     }
 }

@@ -15,6 +15,7 @@ namespace PikselytMod
         {
             Start("zdrowie i obrażenia", StartOverlay);
             Start("opis igły", StartNeedle);
+            Start("opisy narzędzi i umiejętności", StartTools);
             PatchCheck.Watch(harmony);
             Log.Info("załadowany, wersja " + ModInfo.Wersja);
         }
@@ -54,6 +55,15 @@ namespace PikselytMod
             harmony.PatchAll(typeof(NeedleText));
             NeedleText.Enabled = needle.Value;
             needle.SettingChanged += (s, e) => NeedleText.Enabled = needle.Value;
+        }
+
+        private void StartTools()
+        {
+            var tools = Config.Bind("Ekwipunek", "ObrazeniaNarzedzi", true, new ConfigDescription(
+                "Pod opisem narzędzi i umiejętności, na każdym poziomie ulepszenia, aktualne wyróżnione.", null, "nazwa=Obrażenia narzędzi i umiejętności", "wartosci=Wyłączone|Włączone"));
+            harmony.PatchAll(typeof(ToolText));
+            ToolText.Enabled = tools.Value;
+            tools.SettingChanged += (s, e) => ToolText.Enabled = tools.Value;
         }
     }
 }

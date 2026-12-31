@@ -6,6 +6,7 @@ Mod do gry Hollow Knight: Silksong. Pokazuje liczby, które gra trzyma dla siebi
 * **Zdrowie bossów:** szeroki pasek z imieniem na górze ekranu, przez całą walkę. Śpiący i nieaktywni przeciwnicy nie mają paska.
 * **Liczby obrażeń:** ile zdrowia naprawdę zabrało trafienie. Ciosy krytyczne są złote.
 * **Obrażenia igły:** pod opisem w ekwipunku, na każdym poziomie ulepszenia: 5 / 9 / 13 / 17 / 21. Aktualna wartość jest jasna, reszta wygaszona.
+* **Obrażenia narzędzi i umiejętności:** tak samo, dla pięciu poziomów ulepszenia torby, a przy umiejętnościach dla poziomów igły.
 
 ## Instalacja
 
@@ -26,6 +27,14 @@ W grze: **Mody > Statystyki** w menu głównym albo **Opcje > Mody > Statystyki*
 | **Zdrowie bossów** | Pasek |
 | **Liczby obrażeń** | Wyłączone |
 | **Obrażenia igły** | Włączone |
+| **Obrażenia narzędzi i umiejętności** | Włączone |
+
+Obrażenia w ekwipunku to wartość bazowa. Nie uwzględniają założonych dodatków (np. Woltowego Włókna), trucizny ani odporności
+konkretnego przeciwnika. „Za trafienie” znaczy, że narzędzie trafia wiele razy. Przy Woltowych Naczyniach i Zastawiaczu Sideł
+podany jest wybuch, a wybuch Naczyń też trafia wiele razy. Ostry Grot potrafi dołożyć drugie, słabsze trafienie, którego opis nie podaje.
+
+Bez liczby są narzędzia, których obrażeń gra nie trzyma jednoznacznie: Konchotnij, Igielna Fiolka, Pchli Napar, Wędka,
+Paciorkowe Działo, Żądlący Odłamek, Dzwon Ochronny i oba Szponiaste Zwierciadła.
 
 Boss to przeciwnik, którego według dziennika łowcy wystarczy pokonać raz i który ma co najmniej 150 zdrowia. Pełne zdrowie to najwyższa wartość, jaką mod widział od pierwszego trafienia.
 
@@ -35,7 +44,8 @@ Działa obok innych modów na BepInEx 5. Funkcje gry, które zmienia też inny m
 
 ## Sprawdzone
 
-31.12.2026, GOG 1.1.33502, BepInEx 5.4.23.6, Windows 11, razem ze spolszczeniem. Nie sprawdzono: Steama, Linuksa, dłuższej gry
+31.12.2026, GOG 1.1.33502, BepInEx 5.4.23.6, Windows 11, razem ze spolszczeniem. Obrażenia wszystkich 26 opisanych narzędzi
+i umiejętności porównano z tym, co gra przekazuje przeciwnikowi, na najwyższym poziomie torby i igły. Nie sprawdzono: Steama, Linuksa, dłuższej gry
 i bossów z kilku części. Po klawiszu F3 ze spolszczenia opis igły zmienia język dopiero po ponownym zaznaczeniu.
 
 ## Budowanie
