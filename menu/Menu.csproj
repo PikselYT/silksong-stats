@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- GameDir, DataDir, TargetFramework, Version i MenuGra podaje build.ps1. MenuGra to folder w gry/ z zakładką w menu tej gry, może być pusty. -->
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">netstandard2.1</TargetFramework>
+    <AssemblyName>PikselytMenu</AssemblyName>
+    <RootNamespace>PikselytMenu</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>../build/menu/</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MenuGra)' != ''">
+    <DefineConstants>$(DefineConstants);GAME_TAB</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="gry/**" />
+    <Compile Include="gry/$(MenuGra)/*.cs" Condition="'$(MenuGra)' != ''" />
+  </ItemGroup>
+  <Import Project="gry/$(MenuGra)/gra.props" Condition="'$(MenuGra)' != ''" />
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)/BepInEx/core/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <GameDll Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.TextRenderingModule;UnityEngine.ScreenCaptureModule" />
+    <Reference Include="@(GameDll)"><HintPath>$(DataDir)/Managed/%(Identity).dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

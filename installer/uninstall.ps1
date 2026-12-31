@@ -1,0 +1,50 @@
+﻿# Odinstalowuje mod. Zamiast tego pliku uruchom Odinstaluj.bat.
+param(
+    [string]$GameDir = "",
+    [string]$From = "",      # folder, z którego uruchomiono Odinstaluj.bat (sam skrypt działa z kopii w folderze tymczasowym)
+    [switch]$NoPause,
+    [switch]$RemoveBepInEx   # usuwa BepInEx bez pytania (tylko jeśli wgrał go nasz instalator i nie ma innych modów)
+)
+
+$ErrorActionPreference = "Stop"
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Here = if ($From) { [IO.Path]::GetFullPath($From) } else { $scriptDir }
+. (Join-Path $scriptDir "wspolne.ps1")
+$Mod = Read-Mod $scriptDir
+
+Write-Host ""
+Write-Host "=== Usuwanie: $($Mod.nazwa) ===" -ForegroundColor Cyan
+$game = Get-Game
+Assert-GameClosed
+Write-Host "Folder gry: $game"
+
+$bepInEx = Join-Path $game "BepInEx"
+$plugins = Join-Path $bepInEx "plugins"
+# Windows nie usuwa folderu bieżącego
+Set-Location ([IO.Path]::GetTempPath())
+[Environment]::CurrentDirectory = [IO.Path]::GetTempPath()
+$toRemove = @((Join-Path $plugins $Mod.folder), (Join-Path $bepInEx "config\$($Mod.id).cfg"))
+foreach ($p in $toRemove) { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force } }
+Write-Host "Mod usunięty."
+
+# ustawienia wspólnego menu znikają z ostatnim modem, który je niósł
+$otherMenu = (Test-Path -LiteralPath $plugins) -and (Get-ChildItem -LiteralPath $plugins -Recurse -Filter "PikselytMenu.dll" | Select-Object -First 1)
+$menuConfig = Join-Path $bepInEx "config\$($Mod.menu.id).cfg"
+if (-not $otherMenu -and (Test-Path -LiteralPath $menuConfig)) { Remove-Item -LiteralPath $menuConfig -Force }
+
+$otherMods = (Test-Path -LiteralPath $plugins) -and (Get-ChildItem -LiteralPath $plugins -Force | Select-Object -First 1)
+$ours = (Test-Path -LiteralPath $bepInEx) -and (Get-ChildItem -LiteralPath $bepInEx -Force -Filter ".installed_by_*" | Select-Object -First 1)
+if ($ours -and -not $otherMods) {
+    $answer = if ($RemoveBepInEx) { "t" } elseif ($NoPause) { "n" } else { Read-Host "BepInEx wgrał nasz instalator, a innych modów nie ma. Usunąć go też? (t/N)" }
+    if ($answer -match '^[tTyY]') {
+        foreach ($item in 'winhttp.dll', 'doorstop_config.ini', '.doorstop_version', 'changelog.txt', 'BepInEx') {
+            $p = Join-Path $game $item
+            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
+        }
+        Write-Host "BepInEx usunięty."
+    }
+} else { Write-Host "BepInEx zostaje bez zmian." }
+
+Write-Host ""
+Write-Host "Gotowe." -ForegroundColor Green
+Done 0
