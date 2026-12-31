@@ -1,15 +1,17 @@
-# Zmiany
+# Changelog
+
+[Polski](CHANGELOG.pl.md)
 
 ## 0.3.0
 
-* Napisy w każdym języku gry i po polsku. Zmieniają się razem z językiem gry.
-* Instalator po polsku i po angielsku.
-* Nowa nazwa repo i folderu moda: `silksong-stats` i `SilksongStats`.
+* Texts in every language of the game and in Polish. They change together with the language of the game.
+* Installer in Polish and English.
+* New name of the repository and the mod folder: `silksong-stats` and `SilksongStats`.
 
 ## 0.2.0
 
-* Obrażenia narzędzi i umiejętności w ekwipunku, na każdym poziomie ulepszenia. Umiejętności z wieloma trafieniami mają obrażenia na cios i łącznie.
+* Tool and skill damage in the inventory, at every upgrade level. Skills with many hits show damage per hit and in total.
 
 ## 0.1.0
 
-* Zdrowie przeciwników nad głową, zdrowie bossów na górze ekranu, liczby obrażeń, obrażenia igły w ekwipunku.
+* Enemy health above their heads, boss health at the top of the screen, damage numbers, needle damage in the inventory.

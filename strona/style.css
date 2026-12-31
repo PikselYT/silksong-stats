@@ -1,0 +1,119 @@
+/* Paleta i kroje te same co na stronie zbiorczej modów (silksong-mody/docs). */
+:root{--otchlan:#050d10;--gleb:#0a181c;--kosc:#efe8d6;--kosc2:#c3cfcb;--przygas:#84938f;--dzwon:#d8b25a;--linia:rgba(239,232,214,.16);
+  --tytul:"Cinzel","Trajan Pro",Georgia,serif;--tekst:"Alegreya Sans","Segoe UI",sans-serif;--bok:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--otchlan);color:var(--kosc);font:400 1.25rem/1.5 var(--tekst)}
+h1,h2,h3{font-family:var(--tytul);font-weight:500;letter-spacing:.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,5.4vw,5rem)}
+h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+p{margin:0}
+a{color:var(--dzwon);text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--dzwon);outline-offset:4px}
+
+.pasek{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.4rem;padding:.9rem var(--bok)}
+.pasek a{color:var(--kosc2);text-decoration:none;padding:.3rem 0;border-bottom:1px solid transparent}
+.pasek a:hover{color:var(--kosc)}
+.pasek a[aria-current]{color:var(--kosc);border-color:var(--dzwon)}
+.jezyki{display:flex;gap:1.4rem}
+
+/* Góra: cały kadr z gry, pasek bossa nad tekstem. Tekst zaczyna się pod licznikami Hornet. */
+.gora{position:relative;isolation:isolate}
+.gora img{display:block;width:100%;height:auto;max-height:68rem;aspect-ratio:16/9;object-fit:cover;object-position:50% 0}
+.gora::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 88%,var(--otchlan)),radial-gradient(48% 62% at 14% 58%,rgba(5,13,16,.93) 30%,rgba(5,13,16,.7) 60%,transparent)}
+.gora-tekst{position:absolute;z-index:1;left:var(--bok);top:26%;width:min(33vw,33rem)}
+.lead{margin-top:1rem;font-size:clamp(1.3rem,1.75vw,1.7rem);line-height:1.3}
+.akcja{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:1.7rem}
+.btn{display:inline-block;background:var(--kosc);color:var(--otchlan);font-weight:700;font-size:1.35rem;line-height:1.3;text-decoration:none;padding:.95rem 1.9rem;border-radius:2px}
+.btn:hover{background:#fff}
+.drobne{color:var(--kosc2);font-size:1.08rem;line-height:1.45;margin-top:1.1rem;max-width:52ch}
+
+.scena{display:grid;grid-template-columns:minmax(18rem,25rem) minmax(0,1fr);gap:clamp(2rem,4.5vw,4.5rem);align-items:center;max-width:96rem;margin-inline:auto;padding:clamp(1.8rem,4.5vh,3rem) var(--bok)}
+.scena.odwrotnie{grid-template-columns:minmax(0,1fr) minmax(18rem,25rem)}
+.scena.odwrotnie .tekst{order:2}
+.scena p{margin-top:1rem;color:var(--kosc2);max-width:46ch}
+.kadr{position:relative;border:1px solid var(--linia);background:#03080a}
+.kadr img{display:block;width:100%;height:auto}
+
+/* Wybór trybu jak w menu gry: ozdobne groty przy zaznaczonej pozycji. */
+.tryby{display:none;margin:1.6rem 0 0;padding:0;border:0}
+.js .tryby{display:grid}
+.tryby legend{padding:0;margin-bottom:.3rem;font-weight:700}
+.poz{display:grid;grid-template-columns:2.6rem 1fr 2.6rem;align-items:center;min-height:3.1rem;background:none;border:0;padding:.2rem 0;color:var(--kosc2);font:500 1.4rem/1.2 var(--tytul)}
+.poz svg{width:2.6rem;height:1.3rem;fill:var(--kosc);opacity:0;transition:opacity .15s,transform .15s}
+.poz svg:first-child{transform:translateX(-.6rem)}
+.poz svg:last-child{transform:translateX(.6rem) scaleX(-1)}
+.poz:hover,.poz[aria-pressed=true]{color:var(--kosc)}
+.poz[aria-pressed=true] svg{opacity:1}
+.poz[aria-pressed=true] svg:first-child{transform:none}
+.poz[aria-pressed=true] svg:last-child{transform:scaleX(-1)}
+
+/* Wartości z ekwipunku: aktualny poziom jasny, reszta przygaszona, tak jak pokazuje je mod. */
+.wartosci{max-width:96rem;margin-inline:auto;padding:0 var(--bok) clamp(2.5rem,7vh,4.5rem)}
+.wartosci h3{font-size:1.6rem}
+.wartosci .drobne{max-width:78ch}
+.ustawienia .drobne{max-width:none}
+.igly{display:none;flex-wrap:wrap;gap:.3rem 1.8rem;margin:1rem 0 0;padding:0;border:0}
+.js .igly{display:flex}
+.igly legend{padding:0;color:var(--kosc2);margin-bottom:.2rem}
+.igly button{background:none;border:0;border-bottom:2px solid transparent;padding:.45rem 0;color:var(--kosc2)}
+.igly button:hover{color:var(--kosc)}
+.igly button[aria-pressed=true]{color:var(--kosc);border-color:var(--dzwon);font-weight:700}
+.karty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:0 2.5rem;margin:1rem 0 0}
+.karty div{border-top:1px solid var(--linia);padding:1rem 0 1.1rem}
+.karty dt{font:500 1.3rem/1.2 var(--tytul)}
+.karty dd{margin:.35rem 0 0;font-variant-numeric:lining-nums tabular-nums;color:var(--przygas)}
+.karty dd b{font-weight:400;color:var(--kosc2)}
+.karty dd span.teraz{color:var(--kosc);font-weight:700}
+
+.ustawienia{background:linear-gradient(180deg,var(--gleb),var(--otchlan));padding:clamp(2.5rem,7vh,4.5rem) var(--bok)}
+.ustawienia>div{max-width:60rem;margin-inline:auto}
+.ustawienia h2{text-align:center}
+.ustawienia .wstep{text-align:center;color:var(--kosc2);margin:.9rem auto 1.8rem;max-width:60ch}
+.opcje{margin:0}
+.opcje div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 2rem;align-items:baseline;padding:.65rem 0}
+.opcje dt{font:500 1.35rem/1.25 var(--tytul)}
+.opcje dd{margin:0}
+.opcje .wartosc{font:400 1.15rem/1.2 var(--tytul);text-align:right}
+.opcje .opis{grid-column:1/-1;color:var(--kosc2);font-size:1.12rem;line-height:1.4}
+
+.instalacja{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(2rem,6vw,6rem);max-width:96rem;margin-inline:auto;padding:clamp(2.5rem,7vh,4.5rem) var(--bok)}
+.instalacja ol{margin:1.4rem 0 0;padding-left:1.5rem}
+.instalacja li{margin-bottom:.8rem;padding-left:.3rem;max-width:48ch}
+.instalacja li::marker{color:var(--dzwon);font-weight:700}
+.instalacja dl{margin:1.4rem 0 0}
+.instalacja dt{font-weight:700;font-size:1.3rem}
+.instalacja dd{margin:0 0 1rem;color:var(--kosc2);max-width:52ch}
+
+.inne{text-align:center;padding:1rem var(--bok) clamp(3rem,8vh,5rem)}
+.inne ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 3rem;margin:1.2rem 0 1.4rem;padding:0}
+.inne li a{display:block;padding:.4rem 0;font:500 1.4rem/1.2 var(--tytul);color:var(--kosc2);text-decoration:none}
+.inne li a:hover{color:var(--kosc);text-decoration:underline;text-decoration-thickness:1px}
+
+footer{border-top:1px solid var(--linia);padding:2rem var(--bok) 2.5rem;color:var(--kosc2);font-size:1.1rem}
+footer p{margin:0 0 .5rem;max-width:80ch}
+.linki{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem}
+
+@media (max-width:1100px){
+  .gora img{aspect-ratio:1.12;object-position:86% 0}
+  .gora::after{background:linear-gradient(180deg,transparent 70%,var(--otchlan));inset:0 0 auto;aspect-ratio:1.12}
+  .gora-tekst{position:relative;left:0;top:0;width:auto;max-width:40rem;margin:-.4rem auto 0;padding-inline:var(--bok);text-align:center}
+  .akcja{justify-content:center}
+  .gora .drobne{margin-inline:auto}
+  .scena,.scena.odwrotnie,.instalacja{grid-template-columns:minmax(0,1fr)}
+  .scena{gap:1.6rem}
+  .scena.odwrotnie .tekst{order:0}
+  .scena p{max-width:60ch}
+  .kadr{margin-inline:calc(-1*var(--bok));border-inline:0}
+}
+@media (max-width:600px){
+  .kadr:not(.ekw) img{aspect-ratio:1.25;object-fit:cover;object-position:38% 50%}
+  .ekw{overflow:hidden}
+  .ekw img{width:255%;max-width:none;margin-left:-155%}
+  .opcje div{gap:0 1rem}
+  .opcje dt{font-size:1.15rem}
+  .opcje .wartosc{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.poz svg{transition:none}}

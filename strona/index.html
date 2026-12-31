@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats, a mod for Hollow Knight: Silksong</title>
+<meta name="description" content="Enemy and boss health bars, damage numbers, and needle, tool and skill damage in the inventory. A mod for Hollow Knight: Silksong.">
+<link rel="canonical" href="https://pikselyt.github.io/silksong-stats/">
+<link rel="alternate" hreflang="en" href="https://pikselyt.github.io/silksong-stats/">
+<link rel="alternate" hreflang="pl" href="https://pikselyt.github.io/silksong-stats/pl/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pikselyt.github.io/silksong-stats/">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Stats, a mod for Hollow Knight: Silksong">
+<meta property="og:description" content="Enemy and boss health bars, damage numbers, and needle, tool and skill damage in the inventory.">
+<meta property="og:image" content="https://pikselyt.github.io/silksong-stats/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hornet fighting Dreadclaw, with a health bar and the boss name at the top">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/ikona.svg">
+<script>
+// Pierwsze wejście: polska przeglądarka dostaje polską stronę. Potem liczy się wybór z przełącznika.
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("jezyk"); } catch (e) {}
+  if (saved ? saved === "pl" : /^pl/i.test(navigator.language)) location.replace("pl/" + location.hash);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="grot" viewBox="0 0 48 24"><path d="M0 12C14 11 22 8 30 1c-1 5 0 8 4 9l14 2-14 2c-4 1-5 4-4 9C22 16 14 13 0 12Z"/></symbol></svg>
+
+<nav class="pasek" aria-label="Mods and language">
+  <a href="https://pikselyt.github.io/silksong-mody/">All Silksong mods</a>
+  <span class="jezyki"><a href="./" data-jezyk="en" lang="en" aria-current="page">English</a><a href="pl/" data-jezyk="pl" lang="pl">Polski</a></span>
+</nav>
+
+<main>
+<header class="gora">
+  <img src="img/boss.jpg" alt="Hornet fighting Dreadclaw. The boss name and a wide health bar are at the top of the screen" width="1600" height="900" fetchpriority="high">
+  <div class="gora-tekst">
+    <h1>Stats</h1>
+    <p class="lead">Enemy and boss health, damage numbers, and the damage of your needle, tools and skills.</p>
+    <p class="akcja"><a class="btn" href="https://github.com/PikselYT/silksong-mody/releases/latest/download/SilksongMody.exe">Download installer</a><a href="https://github.com/PikselYT/silksong-stats/releases/latest">Only this mod</a></p>
+    <p class="drobne">A mod for Hollow Knight: Silksong on Windows. It only displays information: gameplay and saves stay as they are.</p>
+  </div>
+</header>
+
+<section class="scena">
+  <div class="tekst">
+    <h2>Above the enemy you hit</h2>
+    <p>The bar appears after a hit and disappears after four seconds. When there is no room above the enemy, it moves below. The red part is what the last hit took.</p>
+    <fieldset class="tryby">
+      <legend>Enemy Health</legend>
+      <button class="poz" type="button" aria-pressed="true" data-obraz="img/enemy-bar.jpg" data-alt="Hornet hits an enemy that has a short health bar above it"><svg aria-hidden="true"><use href="#grot"/></svg><span>Bar</span><svg aria-hidden="true"><use href="#grot"/></svg></button>
+      <button class="poz" type="button" aria-pressed="false" data-obraz="img/enemy-number.jpg" data-alt="The same fight, with 17 / 80 above the enemy instead of a bar"><svg aria-hidden="true"><use href="#grot"/></svg><span>Number</span><svg aria-hidden="true"><use href="#grot"/></svg></button>
+      <button class="poz" type="button" aria-pressed="false" data-obraz="img/enemy-both.jpg" data-alt="The same fight, with a bar and 59 / 80 above the enemy"><svg aria-hidden="true"><use href="#grot"/></svg><span>Bar and Number</span><svg aria-hidden="true"><use href="#grot"/></svg></button>
+    </fieldset>
+  </div>
+  <div class="kadr"><img id="wrog" src="img/enemy-bar.jpg" alt="Hornet hits an enemy that has a short health bar above it" width="1280" height="720"></div>
+</section>
+
+<section class="scena odwrotnie">
+  <div class="tekst">
+    <h2>How much a hit took</h2>
+    <p>A number next to the enemy shows how much health the hit really took. Critical hits are gold.</p>
+    <p>Damage numbers are off at first. You turn them on in the mod settings.</p>
+  </div>
+  <div class="kadr"><img src="img/critical.jpg" alt="A critical hit: a gold 18 next to the enemy and 62 / 80 above its health bar" width="1280" height="720" loading="lazy"></div>
+</section>
+
+<section class="scena">
+  <div class="tekst">
+    <h2>Damage in the inventory</h2>
+    <p>Below the description of the needle, tools and skills you see the damage at every upgrade level. The current level is bright, the rest is dimmed.</p>
+    <p>Skills that hit several times show one hit and the total.</p>
+  </div>
+  <div class="kadr ekw"><img src="img/inventory-en.jpg" alt="Thread Storm in the inventory. Hit (×5): 4 / 7 / 10 / 13 / 16. Total: 20 / 35 / 50 / 65 / 80" width="1600" height="900" loading="lazy"></div>
+</section>
+
+<section class="wartosci">
+  <h3>Needle and skills</h3>
+  <fieldset class="igly">
+    <legend>Choose your needle</legend>
+    <button type="button" aria-pressed="false">Needle</button>
+    <button type="button" aria-pressed="false">Sharpened Needle</button>
+    <button type="button" aria-pressed="false">Shining Needle</button>
+    <button type="button" aria-pressed="false">Hivesteel Needle</button>
+    <button type="button" aria-pressed="true">Pale Steel Needle</button>
+  </fieldset>
+  <dl class="karty">
+    <div><dt>Needle</dt><dd><b>Damage:</b> <span>5</span> / <span>9</span> / <span>13</span> / <span>17</span> / <span class="teraz">21</span></dd></div>
+    <div><dt>Silkspear</dt><dd><b>Damage:</b> <span>15</span> / <span>27</span> / <span>39</span> / <span>51</span> / <span class="teraz">63</span></dd></div>
+    <div><dt>Thread Storm</dt><dd><b>Hit (×5):</b> <span>4</span> / <span>7</span> / <span>10</span> / <span>13</span> / <span class="teraz">16</span></dd><dd><b>Total:</b> <span>20</span> / <span>35</span> / <span>50</span> / <span>65</span> / <span class="teraz">80</span></dd></div>
+    <div><dt>Cross Stitch</dt><dd><b>Hit (×4):</b> <span>4</span> / <span>7</span> / <span>10</span> / <span>13</span> / <span class="teraz">16</span></dd><dd><b>Total:</b> <span>16</span> / <span>28</span> / <span>40</span> / <span>52</span> / <span class="teraz">64</span></dd></div>
+    <div><dt>Sharpdart</dt><dd><b>Damage:</b> <span>14</span> / <span>25</span> / <span>36</span> / <span>47</span> / <span class="teraz">58</span></dd><dd><b>Total:</b> <span>17</span> / <span>31</span> / <span>45</span> / <span>59</span> / <span class="teraz">73</span></dd></div>
+    <div><dt>Rune Rage</dt><dd><b>Hit (×9):</b> <span>10</span> / <span>19</span> / <span>27</span> / <span>36</span> / <span class="teraz">44</span></dd><dd><b>Max:</b> <span>90</span> / <span>171</span> / <span>243</span> / <span>324</span> / <span class="teraz">396</span></dd></div>
+    <div><dt>Pale Nails</dt><dd><b>Hit (×3):</b> <span>5</span> / <span>9</span> / <span>13</span> / <span>17</span> / <span class="teraz">21</span></dd><dd><b>Total:</b> <span>15</span> / <span>27</span> / <span>39</span> / <span>51</span> / <span class="teraz">63</span></dd></div>
+  </dl>
+  <p class="drobne">Base values for one enemy, without equipped tools or enemy resistance. The number of hits was measured on an enemy standing still. Rune Rage strikes in random places: in tests 4 to 6 of its 9 blasts hit the same enemy.</p>
+</section>
+
+<section class="ustawienia">
+  <div>
+    <h2>Turn on what you need</h2>
+    <p class="wstep">Mods, then Stats, in the main menu. Also under Options in the pause menu. Changes work at once.</p>
+    <dl class="opcje">
+      <div><dt>Enemy Health</dt><dd class="wartosc">Bar</dd><dd class="opis">Off, bar, number, or bar and number.</dd></div>
+      <div><dt>Boss Health</dt><dd class="wartosc">Bar</dd><dd class="opis">The same choice. The bar with the name stays at the top for the whole fight.</dd></div>
+      <div><dt>Damage Numbers</dt><dd class="wartosc">Off</dd><dd class="opis">How much health a hit took. Critical hits are gold.</dd></div>
+      <div><dt>Needle Damage</dt><dd class="wartosc">On</dd><dd class="opis">Below the needle description.</dd></div>
+      <div><dt>Tool and Skill Damage</dt><dd class="wartosc">On</dd><dd class="opis">Below tool and skill descriptions. Tools whose damage the game does not store clearly have no number.</dd></div>
+    </dl>
+    <p class="drobne">On the right: the value after installation. The mod follows the language of the game: it has texts in all of its languages, and in Polish with the Polish Translation.</p>
+  </div>
+</section>
+
+<section class="instalacja" id="install">
+  <div>
+    <h2>Installation</h2>
+    <ol>
+      <li>Close the game and run <strong>SilksongMody.exe</strong>.</li>
+      <li>Windows shows a blue window, because the file has no paid signature. Choose “More info”, then “Run anyway”.</li>
+      <li>Tick Stats and press the button. The installer finds the game on its own.</li>
+    </ol>
+    <p class="akcja"><a class="btn" href="https://github.com/PikselYT/silksong-mody/releases/latest/download/SilksongMody.exe">Download installer</a><a href="https://github.com/PikselYT/silksong-stats/releases/latest">Only this mod</a></p>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <dl>
+      <dt>Update</dt><dd>Open the installer again. It shows newer versions and keeps your settings.</dd>
+      <dt>Remove</dt><dd>Untick Stats in the installer. The mod does not replace game files.</dd>
+      <dt>Other mods</dt><dd>Uses BepInEx 5 and leaves an existing copy as it is. Tested together with the Polish Translation.</dd>
+      <dt>Tested on</dt><dd>GOG 1.1.33502, Windows 11. Not yet tested on Steam or Linux, or with bosses made of several parts.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="inne">
+  <h2>Other mods</h2>
+  <ul>
+    <li><a href="https://pikselyt.github.io/silksong-qol/">Quality of Life</a></li>
+    <li><a href="https://pikselyt.github.io/silksong-boss-rematch/">Boss Rematch</a></li>
+    <li><a href="https://pikselyt.github.io/silksong-po-polsku/">Polish Translation</a></li>
+  </ul>
+  <p><a href="https://pikselyt.github.io/silksong-mody/">All mods in one installer</a></p>
+</section>
+</main>
+
+<footer>
+  <p class="linki"><a href="https://github.com/PikselYT/silksong-stats">Source code</a><a href="https://github.com/PikselYT/silksong-stats/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/PikselYT/silksong-stats/issues">Report a bug</a></p>
+  <p>A fan project by PikselYT, not affiliated with Team Cherry. Hollow Knight: Silksong is the property of Team Cherry.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
