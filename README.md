@@ -1,6 +1,6 @@
 # Stats
 
-[Polski](README.pl.md) | [Website](https://pikselyt.github.io/silksong-stats/) | [All Silksong mods](https://pikselyt.github.io/silksong-mody/)
+[Polski](README.pl.md) | [Website](https://pikselyt.github.io/silksong-stats/) | [All Silksong mods](https://pikselyt.github.io/silksong-mods-hub/)
 
 A mod for Hollow Knight: Silksong. It shows enemy and boss health, damage numbers, and the damage of your needle, tools and skills. It only reads data: gameplay and saves are not changed.
 
@@ -22,7 +22,7 @@ A mod for Hollow Knight: Silksong. It shows enemy and boss health, damage number
 
 You need the game on Windows. Close it first.
 
-**All mods in one installer (recommended).** Download [SilksongMody.exe](https://github.com/PikselYT/silksong-mody/releases/latest/download/SilksongMody.exe), run it, tick *Stats* and press the button. It finds the Steam or GOG version on its own.
+**All mods in one installer (recommended).** Download [SilksongModsHub.exe](https://github.com/PikselYT/silksong-mods-hub/releases/latest/download/SilksongModsHub.exe), run it, tick *Stats* and press the button. It finds the Steam or GOG version on its own.
 
 **Only this mod.** Download `SilksongStats-setup-<version>.exe` from the [latest release](https://github.com/PikselYT/silksong-stats/releases/latest) and run it. If you prefer to see what you run, download `SilksongStats-<version>.zip`, unpack it and run `Zainstaluj.bat`. It is the same installer as a plain script.
 

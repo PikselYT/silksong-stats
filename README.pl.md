@@ -1,6 +1,6 @@
 # Statystyki
 
-[English](README.md) | [Strona](https://pikselyt.github.io/silksong-stats/pl/) | [Wszystkie mody do Silksonga](https://pikselyt.github.io/silksong-mody/pl/)
+[English](README.md) | [Strona](https://pikselyt.github.io/silksong-stats/pl/) | [Wszystkie mody do Silksonga](https://pikselyt.github.io/silksong-mods-hub/pl/)
 
 Mod do gry Hollow Knight: Silksong. Pokazuje zdrowie przeciwników i bossów, liczby obrażeń oraz obrażenia igły, narzędzi i umiejętności. Tylko odczytuje dane: nie zmienia rozgrywki ani zapisów.
 
@@ -22,7 +22,7 @@ Mod do gry Hollow Knight: Silksong. Pokazuje zdrowie przeciwników i bossów, li
 
 Potrzebna jest gra na Windowsie. Najpierw ją zamknij.
 
-**Wszystkie mody w jednym instalatorze (zalecane).** Pobierz [SilksongMody.exe](https://github.com/PikselYT/silksong-mody/releases/latest/download/SilksongMody.exe), uruchom, zaznacz *Statystyki* i kliknij przycisk. Sam znajdzie grę w wersji Steam albo GOG.
+**Wszystkie mody w jednym instalatorze (zalecane).** Pobierz [SilksongModsHub.exe](https://github.com/PikselYT/silksong-mods-hub/releases/latest/download/SilksongModsHub.exe), uruchom, zaznacz *Statystyki* i kliknij przycisk. Sam znajdzie grę w wersji Steam albo GOG.
 
 **Tylko ten mod.** Pobierz `SilksongStats-setup-<wersja>.exe` z [najnowszego wydania](https://github.com/PikselYT/silksong-stats/releases/latest) i uruchom. Jeśli wolisz widzieć, co uruchamiasz, pobierz `SilksongStats-<wersja>.zip`, wypakuj i uruchom `Zainstaluj.bat`. To ten sam instalator jako zwykły skrypt.
 
