@@ -23,7 +23,10 @@ $plugins = Join-Path $bepInEx "plugins"
 # Windows nie usuwa folderu bieżącego
 Set-Location ([IO.Path]::GetTempPath())
 [Environment]::CurrentDirectory = [IO.Path]::GetTempPath()
-$toRemove = @((Join-Path $plugins $Mod.folder), (Join-Path $bepInEx "config\$($Mod.id).cfg"))
+# ustawienia i inne pliki moda w config, np. rekordy: wszystkie zaczynają się od jego identyfikatora
+$config = Join-Path $bepInEx "config"
+$toRemove = @(Join-Path $plugins $Mod.folder)
+if (Test-Path -LiteralPath $config) { $toRemove += @(Get-ChildItem -LiteralPath $config -File | Where-Object { $_.Name.StartsWith("$($Mod.id).") } | ForEach-Object { $_.FullName }) }
 foreach ($p in $toRemove) { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force } }
 Write-Host (T "Mod usunięty." "Mod removed.")
 

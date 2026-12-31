@@ -86,11 +86,11 @@ try {
         $gra = Nowa-Gra ("Dwa-" + $kolejnosc[0])
         Uruchom "$a\install.ps1" @("-GameDir", $gra) | Out-Null
         Uruchom "$b\install.ps1" @("-GameDir", $gra) | Out-Null
-        foreach ($m in $kolejnosc) { Zapisz "$gra\BepInEx\config\pikselyt.$($m.ToLower()).cfg" "x" }
+        foreach ($m in $kolejnosc) { Zapisz "$gra\BepInEx\config\pikselyt.$($m.ToLower()).cfg" "x"; Zapisz "$gra\BepInEx\config\pikselyt.$($m.ToLower()).rekordy.txt" "x" }
         Zapisz "$gra\BepInEx\config\pikselyt.test.menu.cfg" "x"
         $pierwszy, $drugi = $kolejnosc
         Uruchom "$gra\BepInEx\plugins\$pierwszy\uninstall.ps1" @("-GameDir", $gra, "-RemoveBepInEx") | Out-Null
-        Sprawdz "$pierwszy usunięty z ustawieniami" (-not (Test-Path "$gra\BepInEx\plugins\$pierwszy") -and -not (Test-Path "$gra\BepInEx\config\pikselyt.$($pierwszy.ToLower()).cfg"))
+        Sprawdz "$pierwszy usunięty z ustawieniami" (-not (Test-Path "$gra\BepInEx\plugins\$pierwszy") -and -not (Test-Path "$gra\BepInEx\config\pikselyt.$($pierwszy.ToLower()).*") -and (Test-Path "$gra\BepInEx\config\pikselyt.$($drugi.ToLower()).rekordy.txt"))
         Sprawdz "$drugi, menu i BepInEx zostają" ((Test-Path "$gra\BepInEx\plugins\$drugi\PikselytMenu.dll") -and (Test-Path "$gra\BepInEx\config\pikselyt.test.menu.cfg") -and (Test-Path "$gra\winhttp.dll"))
         Uruchom "$gra\BepInEx\plugins\$drugi\uninstall.ps1" @("-GameDir", $gra, "-RemoveBepInEx") | Out-Null
         Sprawdz "po ostatnim modzie nie ma śladu" (-not (Test-Path "$gra\BepInEx") -and -not (Test-Path "$gra\winhttp.dll") -and (Test-Path "$gra\Gra Testowa.exe"))
