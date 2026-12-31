@@ -30,11 +30,17 @@ W grze: **Mody > Statystyki** w menu głównym albo **Opcje > Mody > Statystyki*
 | **Obrażenia narzędzi i umiejętności** | Włączone |
 
 Obrażenia w ekwipunku to wartość bazowa. Nie uwzględniają założonych dodatków (np. Woltowego Włókna), trucizny ani odporności
-konkretnego przeciwnika. „Za trafienie” znaczy, że narzędzie trafia wiele razy. Przy Woltowych Naczyniach i Zastawiaczu Sideł
-podany jest wybuch, a wybuch Naczyń też trafia wiele razy. Ostry Grot potrafi dołożyć drugie, słabsze trafienie, którego opis nie podaje.
+konkretnego przeciwnika. Liczba dotyczy zawsze jednego trafienia. Umiejętności, które trafiają wiele razy, mają też sumę:
+
+* „Cios (×5)” to obrażenia jednego trafienia i liczba trafień z jednego użycia, a „Łącznie” to ich suma. Liczba trafień jest zmierzona
+  na stojącym przeciwniku, więc ruchliwy wróg dostanie mniej, a przedłużona Burza Nici da więcej.
+* Runiczny Szał ma „Maks.”: dziewięć wybuchów pada w losowych miejscach, a w jednego przeciwnika trafiało w próbach od 4 do 6.
+* Ostry Grot po głównym ciosie dokłada trzy słabsze, już wliczone w „Łącznie”.
+
+Przy Woltowych Naczyniach i Zastawiaczu Sideł podany jest wybuch, a przy Żądlącym Odłamku trafienie samej pułapki.
 
 Bez liczby są narzędzia, których obrażeń gra nie trzyma jednoznacznie: Konchotnij, Igielna Fiolka, Pchli Napar, Wędka,
-Paciorkowe Działo, Żądlący Odłamek, Dzwon Ochronny i oba Szponiaste Zwierciadła.
+Paciorkowe Działo, Dzwon Ochronny i oba Szponiaste Zwierciadła.
 
 Boss to przeciwnik, którego według dziennika łowcy wystarczy pokonać raz i który ma co najmniej 150 zdrowia. Pełne zdrowie to najwyższa wartość, jaką mod widział od pierwszego trafienia.
 
@@ -44,7 +50,7 @@ Działa obok innych modów na BepInEx 5. Funkcje gry, które zmienia też inny m
 
 ## Sprawdzone
 
-31.12.2026, GOG 1.1.33502, BepInEx 5.4.23.6, Windows 11, razem ze spolszczeniem. Obrażenia wszystkich 26 opisanych narzędzi
+31.12.2026, GOG 1.1.33502, BepInEx 5.4.23.6, Windows 11, razem ze spolszczeniem. Obrażenia wszystkich 27 opisanych narzędzi
 i umiejętności porównano z tym, co gra przekazuje przeciwnikowi, na najwyższym poziomie torby i igły. Nie sprawdzono: Steama, Linuksa, dłuższej gry
 i bossów z kilku części. Po klawiszu F3 ze spolszczenia opis igły zmienia język dopiero po ponownym zaznaczeniu.
 

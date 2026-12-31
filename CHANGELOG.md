@@ -2,7 +2,7 @@
 
 ## 0.2.0
 
-* Obrażenia narzędzi i umiejętności w ekwipunku, na każdym poziomie ulepszenia.
+* Obrażenia narzędzi i umiejętności w ekwipunku, na każdym poziomie ulepszenia. Umiejętności z wieloma trafieniami mają obrażenia na cios i łącznie.
 
 ## 0.1.0
 
