@@ -14,12 +14,12 @@ The mod follows the language of the game: English, German, Spanish, French, Ital
 
 ## Installation
 
-1. Download `SilksongStatystyki-setup-<version>.exe` and run it with the game closed. It finds the Steam or GOG version on its own.
+1. Download `SilksongStats-setup-<version>.exe` and run it with the game closed. It finds the Steam or GOG version on its own.
 2. Windows shows a blue window, because the file has no paid signature: *More info*, then *Run anyway*.
 
-Prefer to see what you run? Download `SilksongStatystyki-<version>.zip`, unpack it and run `Zainstaluj.bat`. It is the same installer as a plain script.
+Prefer to see what you run? Download `SilksongStats-<version>.zip`, unpack it and run `Zainstaluj.bat`. It is the same installer as a plain script.
 
-To remove the mod, run `Odinstaluj.bat` in `BepInEx\plugins\SilksongStatystyki` in the game folder. The mod does not replace game files.
+To remove the mod, run `Odinstaluj.bat` in `BepInEx\plugins\SilksongStats` in the game folder. The mod does not replace game files.
 
 ## Settings
 

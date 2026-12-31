@@ -14,12 +14,12 @@ Mod idzie za językiem gry: ma napisy we wszystkich jej językach i po polsku, r
 
 ## Instalacja
 
-1. Pobierz `SilksongStatystyki-setup-<wersja>.exe` i uruchom go przy zamkniętej grze. Sam znajdzie grę w wersji Steam albo GOG.
+1. Pobierz `SilksongStats-setup-<wersja>.exe` i uruchom go przy zamkniętej grze. Sam znajdzie grę w wersji Steam albo GOG.
 2. Windows pokaże niebieskie okno, bo plik nie ma płatnego podpisu: *Więcej informacji*, potem *Uruchom mimo to*.
 
-Wolisz widzieć, co uruchamiasz? Pobierz `SilksongStatystyki-<wersja>.zip`, wypakuj i uruchom `Zainstaluj.bat`. To ten sam instalator jako zwykły skrypt.
+Wolisz widzieć, co uruchamiasz? Pobierz `SilksongStats-<wersja>.zip`, wypakuj i uruchom `Zainstaluj.bat`. To ten sam instalator jako zwykły skrypt.
 
-Odinstalowanie: `Odinstaluj.bat` w folderze `BepInEx\plugins\SilksongStatystyki` w grze. Mod nie podmienia plików gry.
+Odinstalowanie: `Odinstaluj.bat` w folderze `BepInEx\plugins\SilksongStats` w grze. Mod nie podmienia plików gry.
 
 ## Ustawienia
 
