@@ -14,6 +14,7 @@ namespace PikselytMod
         /// <summary>Części moda startują osobno. Gdy aktualizacja gry zepsuje jedną, pozostałe działają dalej, a w logu jest powód.</summary>
         private void Awake()
         {
+            Start("włącznik", () => Switch.Install(Config));
             Start("zdrowie i obrażenia", StartOverlay);
             Start("opis igły", StartNeedle);
             Start("opisy narzędzi i umiejętności", StartTools);
@@ -41,12 +42,9 @@ namespace PikselytMod
                 Texts.Polish(T.NumbersInfo), null, Texts.Tags(T.Numbers, T.NumbersInfo, T.Off, T.On)));
             HitWatch.Install(harmony);
             Overlay.Install();
-            Overlay.Health = health.Value;
-            health.SettingChanged += (s, e) => Overlay.Health = health.Value;
-            Overlay.BossHealth = boss.Value;
-            boss.SettingChanged += (s, e) => Overlay.BossHealth = boss.Value;
-            Overlay.Damage = damage.Value;
-            damage.SettingChanged += (s, e) => Overlay.Damage = damage.Value;
+            Switch.Follow(health, () => Overlay.Health = Switch.On ? health.Value : HealthDisplay.Wylaczone);
+            Switch.Follow(boss, () => Overlay.BossHealth = Switch.On ? boss.Value : HealthDisplay.Wylaczone);
+            Switch.Follow(damage, () => Overlay.Damage = Switch.On && damage.Value);
         }
 
         private void StartNeedle()
@@ -54,8 +52,7 @@ namespace PikselytMod
             var needle = Config.Bind("Ekwipunek", "ObrazeniaIgly", true, new ConfigDescription(
                 Texts.Polish(T.NeedleInfo), null, Texts.Tags(T.Needle, T.NeedleInfo, T.Off, T.On)));
             harmony.PatchAll(typeof(NeedleText));
-            NeedleText.Enabled = needle.Value;
-            needle.SettingChanged += (s, e) => NeedleText.Enabled = needle.Value;
+            Switch.Follow(needle, () => NeedleText.Enabled = Switch.On && needle.Value);
         }
 
         private void StartTools()
@@ -63,8 +60,7 @@ namespace PikselytMod
             var tools = Config.Bind("Ekwipunek", "ObrazeniaNarzedzi", true, new ConfigDescription(
                 Texts.Polish(T.ToolsInfo), null, Texts.Tags(T.Tools, T.ToolsInfo, T.Off, T.On)));
             harmony.PatchAll(typeof(ToolText));
-            ToolText.Enabled = tools.Value;
-            tools.SettingChanged += (s, e) => ToolText.Enabled = tools.Value;
+            Switch.Follow(tools, () => ToolText.Enabled = Switch.On && tools.Value);
         }
     }
 }
