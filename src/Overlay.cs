@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using GlobalEnums;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace PikselytMod
@@ -47,6 +48,18 @@ namespace PikselytMod
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 1;
             canvas = (RectTransform)go.transform;
+            SceneManager.activeSceneChanged += (from, to) => Clear();
+        }
+
+        /// <summary>Nic z poprzedniej lokacji nie przechodzi do następnej, nawet na czas wygaszania.</summary>
+        private void Clear()
+        {
+            foreach (EnemyBar b in bars) b.Bar.Remove();
+            foreach (BossBar b in bosses) b.Bar.Remove();
+            foreach (Number n in numbers) Destroy(n.Text.gameObject);
+            bars.Clear();
+            bosses.Clear();
+            numbers.Clear();
         }
 
         internal static Enemy Know(HealthManager h)
