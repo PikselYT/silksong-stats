@@ -23,7 +23,7 @@ namespace PikselytMod
         private class BossBar { public Enemy Enemy; public Bar Bar; public Text Name; public float LastActive, Born; public int LastHp; }
         private class Number { public Text Text; public Vector3 World; public float Born, Side; }
 
-        private readonly Dictionary<HealthManager, Enemy> enemies = new Dictionary<HealthManager, Enemy>();
+        private static readonly Dictionary<HealthManager, Enemy> enemies = new Dictionary<HealthManager, Enemy>();
         private readonly List<EnemyBar> bars = new List<EnemyBar>();
         private readonly List<BossBar> bosses = new List<BossBar>();
         private readonly List<Number> numbers = new List<Number>();
@@ -49,7 +49,7 @@ namespace PikselytMod
             canvas = (RectTransform)go.transform;
         }
 
-        private Enemy Know(HealthManager h)
+        internal static Enemy Know(HealthManager h)
         {
             if (enemies.TryGetValue(h, out Enemy e)) return e;
             foreach (HealthManager gone in enemies.Keys.Where(x => !x).ToArray()) enemies.Remove(gone); // wrogowie z poprzednich pokojów
@@ -59,7 +59,7 @@ namespace PikselytMod
         private void OnHit(HealthManager target, HealthManager owner, int lost, bool critical)
         {
             Enemy enemy = Know(owner);
-            enemy.Full = Mathf.Max(enemy.Full, owner.hp + lost);
+            enemy.Notice(owner.hp + lost);
             // Cios śmiertelny wyłącza przeciwnika, zanim tu dotrzemy, więc o aktywność pytamy tylko żywych.
             if (enemy.Alive && !enemy.Active) return;
             if (enemy.IsBoss) { if (BossHealth != HealthDisplay.Wylaczone) Show(enemy, lost).Bar.LastHit = Time.time; }
@@ -90,14 +90,14 @@ namespace PikselytMod
         {
             BossBar b = bosses.Find(x => x.Enemy == enemy);
             if (b != null) return b;
-            b = new BossBar { Enemy = enemy, Bar = new Bar(canvas, 520, 12, (float)(enemy.Health.hp + lost) / enemy.Full, new Vector2(0, -26), 22), Born = Time.time, LastActive = Time.time };
+            b = new BossBar { Enemy = enemy, Bar = new Bar(canvas, 520, 12, (float)(enemy.Health.hp + lost) / enemy.Full, new Vector2(0, -26), 22), Born = Time.time, LastActive = Time.time, LastHp = Mathf.Min(enemy.Health.hp, enemy.Full) };
             b.Name = Ui.Label(b.Bar.Root, 30, Ui.Silk);
             b.Name.rectTransform.anchoredPosition = new Vector2(0, 30);
             bosses.Add(b);
             return b;
         }
 
-        /// <summary>Bossowie na zamkniętej arenie dostają pasek od początku walki, a nie od pierwszego ciosu.</summary>
+        /// <summary>Boss dostaje pasek od początku walki, a nie od pierwszego ciosu.</summary>
         private void FindBosses()
         {
             if (Time.time < nextSearch) return;
@@ -105,8 +105,8 @@ namespace PikselytMod
             foreach (HealthManager h in FindObjectsByType<HealthManager>(FindObjectsSortMode.None))
             {
                 Enemy e = Know(h);
-                e.Full = Mathf.Max(e.Full, h.hp);
-                if (e.IsBoss && e.InBattle) Show(e, 0);
+                e.Notice(h.hp);
+                if (e.IsBoss && e.Present && FightSign.Given()) Show(e, 0);
             }
         }
 
@@ -133,8 +133,8 @@ namespace PikselytMod
         private bool Draw(BossBar b)
         {
             bool alive = b.Enemy.Alive;
-            if (b.Enemy.Active) b.LastActive = Time.time;
-            if (alive) b.LastHp = b.Enemy.Health.hp;
+            if (b.Enemy.Present) b.LastActive = Time.time;
+            if (alive) { if (b.Enemy.RealHealth) b.LastHp = b.Enemy.Health.hp; }
             else if (b.Enemy.Health && b.Enemy.Health.hp <= 0) b.LastHp = 0;
             float left = b.LastActive + (alive ? BossAwaySeconds : 1.5f) - Time.time;
             if (left <= 0 || BossHealth == HealthDisplay.Wylaczone) return false;

@@ -26,7 +26,8 @@ namespace PikselytMenu
         /// <summary>Tak samo gra przygasza własne opcje, które zależą od innej.</summary>
         private const float Faded = 0.5f;
         /// <summary>O ile na prawo od środka ekranu zaczyna się kolumna ze stanem modów.</summary>
-        private const float StateColumn = 420;
+        private const int RoomyRows = 8;
+        private const float BackStep = 45;
 
         private static readonly FieldInfo entriesField = AccessTools.Field(typeof(MenuButtonList), "entries");
         private static readonly Type entryType = entriesField.FieldType.GetElementType();
@@ -211,7 +212,7 @@ namespace PikselytMenu
                 Option first = mod.First();
                 texts.Add(() => { if (label) label.text = first.Mod; });
                 label.horizontalOverflow = HorizontalWrapMode.Overflow;
-                if (first.Master != null) ShowState(row.transform, label, first.Master);
+                if (first.Master != null) ShowState(label, first.Master);
                 buttons.Add(button);
             }
             foreach (Transform t in old) UnityEngine.Object.DestroyImmediate(t.gameObject);
@@ -220,28 +221,11 @@ namespace PikselytMenu
             return menu;
         }
 
-        /// <summary>Obok nazwy moda na liście: włączony czy wyłączony. Wyłączony jest przygaszony, ale dalej da się do niego wejść.</summary>
-        private static void ShowState(Transform row, Text label, Option master)
+        /// <summary>Wyłączony mod jest na liście przygaszony, ale dalej da się do niego wejść i go włączyć.</summary>
+        private static void ShowState(Text label, Option master)
         {
-            Text state = UnityEngine.Object.Instantiate(label.gameObject, row, false).GetComponent<Text>();
-            foreach (Transform child in state.transform.Cast<Transform>().ToArray()) UnityEngine.Object.DestroyImmediate(child.gameObject);
-            state.name = "Stan";
-            state.raycastTarget = false;
-            state.alignment = TextAnchor.MiddleLeft;
-            state.fontSize = label.fontSize * 2 / 3;
-            RectTransform at = state.rectTransform;
-            at.anchorMin = at.anchorMax = new Vector2(0.5f, 0.5f);
-            at.pivot = new Vector2(0, 0.5f);
-            at.sizeDelta = new Vector2(400, 60);
-            at.anchoredPosition = new Vector2(StateColumn, 0);
             var name = label.gameObject.AddComponent<CanvasGroup>();
-            var dim = state.gameObject.AddComponent<CanvasGroup>();
-            switches.Add(() =>
-            {
-                if (!state) return;
-                state.text = master.Text.Values[master.Index];
-                name.alpha = dim.alpha = master.Index == 0 ? Faded : 1;
-            });
+            switches.Add(() => { if (name) name.alpha = master.Index == 0 ? Faded : 1; });
         }
 
         private static MenuScreen BuildMod(string id, List<Option> options, MenuScreen parent)
@@ -285,6 +269,8 @@ namespace PikselytMenu
             var menu = screen.GetComponent<MenuScreen>();
             SetAction(menu.backButton, () => GoTo(parent), keepCancel: false);
             Finish(screen, controls, workshop);
+            // przy dłuższej liście ostatnia opcja dotykałaby „Wstecz"
+            if (controls.Count > RoomyRows) screen.transform.Find("Controls").localPosition += Vector3.down * BackStep * (controls.Count - RoomyRows);
             Lock(screen.GetComponent<MenuButtonList>(), options, controls);
             return menu;
         }

@@ -16,6 +16,7 @@ namespace PikselytMod
         {
             Start("włącznik", () => Switch.Install(Config));
             Start("zdrowie i obrażenia", StartOverlay);
+            Start("początek walki z bossem", () => FightSign.Install(harmony));
             Start("opis igły", StartNeedle);
             Start("opisy narzędzi i umiejętności", StartTools);
             PatchCheck.Watch(harmony);
