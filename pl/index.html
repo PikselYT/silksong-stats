@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statystyki, mod do Hollow Knight: Silksong</title>
+<meta name="description" content="Paski zdrowia przeciwników i bossów, liczby obrażeń oraz obrażenia igły, narzędzi i umiejętności w ekwipunku. Mod do Hollow Knight: Silksong.">
+<link rel="canonical" href="https://pikselyt.github.io/silksong-stats/pl/">
+<link rel="alternate" hreflang="en" href="https://pikselyt.github.io/silksong-stats/">
+<link rel="alternate" hreflang="pl" href="https://pikselyt.github.io/silksong-stats/pl/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pikselyt.github.io/silksong-stats/pl/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Statystyki, mod do Hollow Knight: Silksong">
+<meta property="og:description" content="Paski zdrowia przeciwników i bossów, liczby obrażeń oraz obrażenia igły, narzędzi i umiejętności w ekwipunku.">
+<meta property="og:image" content="https://pikselyt.github.io/silksong-stats/img/og-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hornet walczy z bossem, na górze jego imię i pasek zdrowia">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/ikona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="grot" viewBox="0 0 48 24"><path d="M0 12C14 11 22 8 30 1c-1 5 0 8 4 9l14 2-14 2c-4 1-5 4-4 9C22 16 14 13 0 12Z"/></symbol></svg>
+
+<nav class="pasek" aria-label="Mody i język">
+  <a href="https://pikselyt.github.io/silksong-mods-hub/pl/">Wszystkie mody</a>
+  <span class="jezyki"><a href="../" data-jezyk="en" lang="en">English</a><a href="./" data-jezyk="pl" lang="pl" aria-current="page">Polski</a></span>
+</nav>
+
+<main>
+<header class="gora">
+  <img src="../img/boss-pl.jpg" alt="Hornet walczy z bossem Szpon Grozy. Na górze ekranu widać jego imię i szeroki pasek zdrowia" width="1600" height="900" fetchpriority="high">
+  <div class="gora-tekst">
+    <h1>Statystyki</h1>
+    <p class="lead">Zdrowie przeciwników i bossów, liczby obrażeń oraz to, ile zabierają igła, narzędzia i&nbsp;umiejętności.</p>
+    <p class="akcja"><a class="btn" href="https://github.com/PikselYT/silksong-mods-hub/releases/latest/download/SilksongModsHub.exe">Pobierz instalator</a><a href="https://github.com/PikselYT/silksong-stats/releases/latest">Sam ten mod</a></p>
+    <p class="drobne">Mod do Hollow Knight: Silksong na Windowsa. Tylko wyświetla informacje: rozgrywka i zapisy zostają bez zmian.</p>
+  </div>
+</header>
+
+<section class="scena">
+  <div class="tekst">
+    <h2>Nad trafionym przeciwnikiem</h2>
+    <p>Pasek pojawia się po ciosie i znika po czterech sekundach. Gdy nad głową brakuje miejsca, przechodzi pod nogi. Czerwona część to zdrowie, które zabrał ostatni cios.</p>
+    <fieldset class="tryby">
+      <legend>Zdrowie przeciwników</legend>
+      <button class="poz" type="button" aria-pressed="true" data-obraz="../img/enemy-bar.jpg" data-alt="Hornet trafia przeciwnika, nad którym widać krótki pasek zdrowia"><svg aria-hidden="true"><use href="#grot"/></svg><span>Pasek</span><svg aria-hidden="true"><use href="#grot"/></svg></button>
+      <button class="poz" type="button" aria-pressed="false" data-obraz="../img/enemy-number.jpg" data-alt="Ta sama walka, nad przeciwnikiem zamiast paska jest 17 / 80"><svg aria-hidden="true"><use href="#grot"/></svg><span>Liczba</span><svg aria-hidden="true"><use href="#grot"/></svg></button>
+      <button class="poz" type="button" aria-pressed="false" data-obraz="../img/enemy-both.jpg" data-alt="Ta sama walka, nad przeciwnikiem jest pasek i 59 / 80"><svg aria-hidden="true"><use href="#grot"/></svg><span>Pasek i liczba</span><svg aria-hidden="true"><use href="#grot"/></svg></button>
+    </fieldset>
+  </div>
+  <div class="kadr"><img id="wrog" src="../img/enemy-bar.jpg" alt="Hornet trafia przeciwnika, nad którym widać krótki pasek zdrowia" width="1280" height="720"></div>
+</section>
+
+<section class="scena odwrotnie">
+  <div class="tekst">
+    <h2>Ile zabrał cios</h2>
+    <p>Liczba obok przeciwnika mówi, ile zdrowia naprawdę zabrało trafienie. Ciosy krytyczne są złote.</p>
+    <p>Liczby obrażeń są na początku wyłączone. Włączasz je w ustawieniach moda.</p>
+  </div>
+  <div class="kadr"><img src="../img/critical.jpg" alt="Cios krytyczny: złota liczba 18 obok przeciwnika i 62 / 80 nad jego paskiem zdrowia" width="1280" height="720" loading="lazy"></div>
+</section>
+
+<section class="scena">
+  <div class="tekst">
+    <h2>Obrażenia w ekwipunku</h2>
+    <p>Pod opisem igły, narzędzi i umiejętności widać obrażenia na każdym poziomie ulepszenia. Aktualny poziom jest jasny, reszta przygaszona.</p>
+    <p>Umiejętności, które trafiają kilka razy, pokazują jeden cios i sumę.</p>
+  </div>
+  <div class="kadr ekw"><img src="../img/inventory-pl.jpg" alt="Burza Nici w ekwipunku. Cios (×5): 4 / 7 / 10 / 13 / 16. Łącznie: 20 / 35 / 50 / 65 / 80" width="1600" height="900" loading="lazy"></div>
+</section>
+
+<section class="wartosci">
+  <h3>Igła i umiejętności</h3>
+  <fieldset class="igly">
+    <legend>Wybierz swoją igłę</legend>
+    <button type="button" aria-pressed="false">Igła</button>
+    <button type="button" aria-pressed="false">Zaostrzona Igła</button>
+    <button type="button" aria-pressed="false">Lśniąca Igła</button>
+    <button type="button" aria-pressed="false">Igła z Ulowej Stali</button>
+    <button type="button" aria-pressed="true">Igła z Bladej Stali</button>
+  </fieldset>
+  <dl class="karty">
+    <div><dt>Igła</dt><dd><b>Obrażenia:</b> <span>5</span> / <span>9</span> / <span>13</span> / <span>17</span> / <span class="teraz">21</span></dd></div>
+    <div><dt>Jedwabna Włócznia</dt><dd><b>Obrażenia:</b> <span>15</span> / <span>27</span> / <span>39</span> / <span>51</span> / <span class="teraz">63</span></dd></div>
+    <div><dt>Burza Nici</dt><dd><b>Cios (×5):</b> <span>4</span> / <span>7</span> / <span>10</span> / <span>13</span> / <span class="teraz">16</span></dd><dd><b>Łącznie:</b> <span>20</span> / <span>35</span> / <span>50</span> / <span>65</span> / <span class="teraz">80</span></dd></div>
+    <div><dt>Krzyżowy Ścieg</dt><dd><b>Cios (×4):</b> <span>4</span> / <span>7</span> / <span>10</span> / <span>13</span> / <span class="teraz">16</span></dd><dd><b>Łącznie:</b> <span>16</span> / <span>28</span> / <span>40</span> / <span>52</span> / <span class="teraz">64</span></dd></div>
+    <div><dt>Ostry Grot</dt><dd><b>Obrażenia:</b> <span>14</span> / <span>25</span> / <span>36</span> / <span>47</span> / <span class="teraz">58</span></dd><dd><b>Łącznie:</b> <span>17</span> / <span>31</span> / <span>45</span> / <span>59</span> / <span class="teraz">73</span></dd></div>
+    <div><dt>Runiczny Szał</dt><dd><b>Cios (×9):</b> <span>10</span> / <span>19</span> / <span>27</span> / <span>36</span> / <span class="teraz">44</span></dd><dd><b>Maks.:</b> <span>90</span> / <span>171</span> / <span>243</span> / <span>324</span> / <span class="teraz">396</span></dd></div>
+    <div><dt>Blade Ostrza</dt><dd><b>Cios (×3):</b> <span>5</span> / <span>9</span> / <span>13</span> / <span>17</span> / <span class="teraz">21</span></dd><dd><b>Łącznie:</b> <span>15</span> / <span>27</span> / <span>39</span> / <span>51</span> / <span class="teraz">63</span></dd></div>
+  </dl>
+  <p class="drobne">Wartości bazowe dla jednego przeciwnika, bez założonych narzędzi i odporności wroga. Liczbę trafień zmierzono na stojącym przeciwniku. Runiczny Szał uderza w losowe miejsca: w próbach w jednego wroga trafiało od 4 do 6 z 9 wybuchów.</p>
+</section>
+
+<section class="ustawienia">
+  <div>
+    <h2>Włączasz to, co chcesz</h2>
+    <p class="wstep">Mody, potem Statystyki, w menu głównym. Także w Opcjach z menu pauzy. Zmiana działa od razu.</p>
+    <div class="menu-gry">
+      <div class="kadr"><img src="../img/settings-pl.jpg" alt="Ekran Statystyki w menu gry: cały mod, zdrowie przeciwników, zdrowie bossów, liczby obrażeń, obrażenia igły, obrażenia narzędzi i umiejętności" width="1120" height="630" loading="lazy"></div>
+      <dl class="opcje">
+      <div><dt>Cały mod</dt><dd class="wartosc">Włączony</dd><dd class="opis">Po wyłączeniu gra wygląda, jakby moda nie było. Pozostałe ustawienia zostają zapamiętane.</dd></div>
+      <div><dt>Zdrowie przeciwników</dt><dd class="wartosc">Pasek</dd><dd class="opis">Wyłączone, pasek, liczba albo pasek i liczba.</dd></div>
+      <div><dt>Zdrowie bossów</dt><dd class="wartosc">Pasek</dd><dd class="opis">Ten sam wybór. Pasek z imieniem jest na górze przez całą walkę.</dd></div>
+      <div><dt>Liczby obrażeń</dt><dd class="wartosc">Wyłączone</dd><dd class="opis">Ile zdrowia zabrało trafienie. Ciosy krytyczne są złote.</dd></div>
+      <div><dt>Obrażenia igły</dt><dd class="wartosc">Włączone</dd><dd class="opis">Pod opisem igły.</dd></div>
+      <div><dt>Obrażenia narzędzi i umiejętności</dt><dd class="wartosc">Włączone</dd><dd class="opis">Pod opisem narzędzi i umiejętności. Bez liczby są narzędzia, których obrażeń gra nie trzyma jednoznacznie.</dd></div>
+      </dl>
+    </div>
+    <p class="drobne">Wartości na liście są takie jak po instalacji. Na zrzucie liczby obrażeń są już włączone. Mod idzie za językiem gry: ma napisy we wszystkich jej językach, a po polsku działa razem ze Spolszczeniem.</p>
+  </div>
+</section>
+
+<section class="instalacja" id="instalacja">
+  <div>
+    <h2>Instalacja</h2>
+    <ol>
+      <li>Zamknij grę i uruchom <strong>SilksongModsHub.exe</strong>.</li>
+      <li>Windows pokaże niebieskie okno, bo plik nie ma płatnego podpisu. Wybierz „Więcej informacji”, potem „Uruchom mimo to”.</li>
+      <li>Zaznacz Statystyki i kliknij przycisk. Instalator sam znajdzie grę.</li>
+    </ol>
+    <p class="akcja"><a class="btn" href="https://github.com/PikselYT/silksong-mods-hub/releases/latest/download/SilksongModsHub.exe">Pobierz instalator</a><a href="https://github.com/PikselYT/silksong-stats/releases/latest">Sam ten mod</a></p>
+  </div>
+  <div>
+    <h2>Warto wiedzieć</h2>
+    <dl>
+      <dt>Aktualizacja</dt><dd>Otwórz instalator jeszcze raz. Pokaże nowsze wersje i zachowa ustawienia.</dd>
+      <dt>Usuwanie</dt><dd>Odznacz Statystyki w instalatorze. Mod nie podmienia plików gry.</dd>
+      <dt>Inne mody</dt><dd>Korzysta z BepInEx 5, a istniejącego nie rusza. Sprawdzone razem ze Spolszczeniem.</dd>
+      <dt>Sprawdzone na</dt><dd>GOG 1.1.33502, Windows 11. Jeszcze niesprawdzone na Steamie i Linuksie ani z bossami złożonymi z kilku części.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="inne">
+  <h2>Pozostałe mody</h2>
+  <ul>
+    <li><a href="https://pikselyt.github.io/silksong-qol/pl/">Wygoda</a></li>
+    <li><a href="https://pikselyt.github.io/silksong-boss-rematch/pl/">Walki z bossami</a></li>
+    <li><a href="https://pikselyt.github.io/silksong-po-polsku/">Spolszczenie</a></li>
+  </ul>
+  <p><a href="https://pikselyt.github.io/silksong-mods-hub/pl/">Wszystkie mody w jednym instalatorze</a></p>
+</section>
+</main>
+
+<footer>
+  <p class="linki"><a href="https://github.com/PikselYT/silksong-stats">Kod źródłowy</a><a href="https://github.com/PikselYT/silksong-stats/blob/main/CHANGELOG.pl.md">Historia zmian</a><a href="https://github.com/PikselYT/silksong-stats/issues">Zgłoś błąd</a></p>
+  <p>Projekt fanowski PikselYT, niezwiązany z Team Cherry. Hollow Knight: Silksong należy do Team Cherry. Kod, napisy i strona powstały z pomocą Claude'a, AI firmy Anthropic.</p>
+</footer>
+<script src="../script.js"></script>
+</body>
+</html>
