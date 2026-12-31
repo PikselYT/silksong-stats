@@ -38,7 +38,7 @@ Odznacz *Statystyki* we wspólnym instalatorze albo uruchom `Odinstaluj.bat` z f
 
 ## Ustawienia
 
-W grze: **Mody > Statystyki** w menu głównym albo **Opcje > Mody > Statystyki**, także z menu pauzy. Zmiana działa od razu.
+W grze: **Mody > Statystyki** w menu głównym albo **Opcje > Mody > Statystyki**, także z menu pauzy. Zmiana działa od razu. Pierwsza opcja, **Cały mod**, wyłącza go bez odinstalowywania: gra zachowuje się wtedy tak, jakby moda nie było, a pozostałe ustawienia zostają zapamiętane.
 
 ![Ekran Statystyki w menu gry](strona/img/settings-pl.jpg)
 

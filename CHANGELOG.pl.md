@@ -4,6 +4,7 @@
 
 ## 0.3.0
 
+* Pierwsza opcja, **Cały mod**, wyłącza go bez odinstalowywania. Pozostałe opcje są wtedy wyszarzone, a lista modów pokazuje, które są włączone.
 * Napisy w każdym języku gry i po polsku. Zmieniają się razem z językiem gry.
 * Instalator po polsku i po angielsku.
 * Nowa nazwa repo i folderu moda: `silksong-stats` i `SilksongStats`.

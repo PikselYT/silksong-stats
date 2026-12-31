@@ -24,6 +24,11 @@ namespace PikselytMenu
         /// <summary>Tag "zakladka=": tytuł zakładki przy każdej wartości, czyli przy którym ustawieniu gra jest po polsku.</summary>
         internal string[] Titles;
 
+        /// <summary>Włącznik całego moda (tag "wlacznik") albo null, gdy mod go nie ma.</summary>
+        internal Option Master;
+        /// <summary>Mod jest wyłączony, więc ta opcja nic teraz nie zmienia i nie da się jej wybrać.</summary>
+        internal bool Locked => Master != null && Master != this && Master.Index == 0;
+
         public int Index => Math.Max(0, Array.IndexOf(Raw, Entry.BoxedValue));
         public void Set(int i) => Entry.BoxedValue = Raw[(i % Raw.Length + Raw.Length) % Raw.Length];
     }
@@ -70,7 +75,8 @@ namespace PikselytMenu
             foreach (var one in options.GroupBy(o => o.ModId))
             {
                 string[] tags = one.SelectMany(o => o.Entry.Description?.Tags ?? new object[0]).OfType<string>().Where(t => t.StartsWith("mod.", StringComparison.Ordinal)).ToArray();
-                foreach (Option o in one) o.ModTags = tags;
+                Option master = one.FirstOrDefault(o => o.Entry.Description?.Tags?.Contains("wlacznik") == true);
+                foreach (Option o in one) { o.ModTags = tags; o.Master = master; }
             }
             language = options.FirstOrDefault(o => o.Titles != null);
             return options;

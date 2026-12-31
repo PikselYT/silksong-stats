@@ -38,7 +38,7 @@ Untick *Stats* in the shared installer, or run `Odinstaluj.bat` in `BepInEx\plug
 
 ## Settings
 
-In the game: **Mods > Stats** in the main menu or **Options > Mods > Stats**, also from the pause menu. Changes work at once.
+In the game: **Mods > Stats** in the main menu or **Options > Mods > Stats**, also from the pause menu. Changes work at once. The first option, **Whole Mod**, turns the mod off without uninstalling it: the game then behaves as if the mod were not there, and your other settings are kept.
 
 ![The Stats screen in the game menu](strona/img/settings-en.jpg)
 

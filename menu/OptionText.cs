@@ -7,6 +7,7 @@ namespace PikselytMenu
     /// Jak pokazać ustawienie w menu. Mod opisuje je zwykłymi tekstami w ConfigDescription.Tags, więc nie zależy od biblioteki menu:
     /// "nazwa=Tekst", "wartosci=Wyłączone|Włączone" (w kolejności wartości ustawienia), "restart" (zmiana działa po ponownym uruchomieniu),
     /// "zakladka=Mods|Mody" (nazwa całej zakładki przy kolejnych wartościach, dla modów zmieniających język gry).
+    /// "wlacznik" (opcja włącza i wyłącza cały mod: pierwsza wartość to wyłączony, a menu blokuje wtedy pozostałe opcje),
     /// Inne języki mają kod języka gry małymi literami: "nazwa.en=", "wartosci.de=", "opis.ja=" i "mod.zh_tw=" (nazwa moda, wystarczy przy jednej opcji).
     /// Brakujący język dostaje angielski, a gdy i tego nie ma, polski.
     /// </summary>

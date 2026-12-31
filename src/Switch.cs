@@ -40,7 +40,7 @@ namespace PikselytMod
                 var tags = new List<string> { "nazwa" + dot + "=" + l.Value[0], "wartosci" + dot + "=" + l.Value[1] + "|" + l.Value[2] };
                 if (dot != "") tags.Add("opis" + dot + "=" + l.Value[3]);
                 return tags;
-            }).Cast<object>().ToArray()));
+            }).Concat(new[] { "wlacznik" }).Cast<object>().ToArray()));
 
         /// <summary>Stosuje ustawienie teraz, po każdej jego zmianie i po przełączeniu całego moda.</summary>
         public static void Follow<T>(ConfigEntry<T> setting, Action apply)

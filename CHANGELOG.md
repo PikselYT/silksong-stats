@@ -4,6 +4,7 @@
 
 ## 0.3.0
 
+* **Whole Mod**, the first option, turns the mod off without uninstalling it. Its other options are then greyed out, and the list of mods shows which ones are on.
 * Texts in every language of the game and in Polish. They change together with the language of the game.
 * Installer in Polish and English.
 * New name of the repository and the mod folder: `silksong-stats` and `SilksongStats`.

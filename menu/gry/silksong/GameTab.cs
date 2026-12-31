@@ -23,15 +23,22 @@ namespace PikselytMenu
     {
         /// <summary>Początek nazw naszych ekranów. Spolszczenie poznaje po nim napisy, których nie ma tłumaczyć.</summary>
         private const string ScreenName = "PikselytMenu";
+        /// <summary>Tak samo gra przygasza własne opcje, które zależą od innej.</summary>
+        private const float Faded = 0.5f;
+        /// <summary>O ile na prawo od środka ekranu zaczyna się kolumna ze stanem modów.</summary>
+        private const float StateColumn = 420;
 
         private static readonly FieldInfo entriesField = AccessTools.Field(typeof(MenuButtonList), "entries");
         private static readonly Type entryType = entriesField.FieldType.GetElementType();
         private static readonly FieldInfo entrySelectable = AccessTools.Field(entryType, "selectable");
+        private static readonly FieldInfo entryRequired = AccessTools.Field(entryType, "otherRequired"), entryGroup = AccessTools.Field(entryType, "group");
 
         private static readonly Dictionary<MenuOptionHorizontal, Option> rows = new Dictionary<MenuOptionHorizontal, Option>();
         private static readonly List<Text> titles = new List<Text>();
         /// <summary>Napisy, które trzeba podmienić po zmianie języka: nazwy modów, opcji i ich wartości.</summary>
         private static readonly List<Action> texts = new List<Action>();
+        /// <summary>To, co zależy od włączników modów: stan na liście i blokada opcji.</summary>
+        private static readonly List<Action> switches = new List<Action>();
         private static string shownLanguage;
         private static UIManager builtFor;
         private static MenuScreen gameOptions, optionsScreen, list;
@@ -152,10 +159,13 @@ namespace PikselytMenu
         {
             foreach (var row in rows)
                 if (row.Key && row.Key.selectedOptionIndex != row.Value.Index) row.Key.SetOptionTo(row.Value.Index);
-            if (shownLanguage == OptionList.Language) return;
-            shownLanguage = OptionList.Language;
-            foreach (Text t in titles) if (t) t.text = OptionList.TabTitle;
-            foreach (Action show in texts) show();
+            if (shownLanguage != OptionList.Language)
+            {
+                shownLanguage = OptionList.Language;
+                foreach (Text t in titles) if (t) t.text = OptionList.TabTitle;
+                foreach (Action show in texts) show();
+            }
+            foreach (Action show in switches) show();
         }
 
         private static void Build(UIManager ui)
@@ -163,6 +173,7 @@ namespace PikselytMenu
             rows.Clear();
             titles.Clear();
             texts.Clear();
+            switches.Clear();
             shownLanguage = null;
             builtFor = ui;
             gameOptions = ui.gameOptionsMenuScreen;
@@ -200,12 +211,37 @@ namespace PikselytMenu
                 Option first = mod.First();
                 texts.Add(() => { if (label) label.text = first.Mod; });
                 label.horizontalOverflow = HorizontalWrapMode.Overflow;
+                if (first.Master != null) ShowState(row.transform, label, first.Master);
                 buttons.Add(button);
             }
             foreach (Transform t in old) UnityEngine.Object.DestroyImmediate(t.gameObject);
             SetAction(menu.backButton, Close, keepCancel: false);
             Finish(screen, buttons, workshop);
             return menu;
+        }
+
+        /// <summary>Obok nazwy moda na liście: włączony czy wyłączony. Wyłączony jest przygaszony, ale dalej da się do niego wejść.</summary>
+        private static void ShowState(Transform row, Text label, Option master)
+        {
+            Text state = UnityEngine.Object.Instantiate(label.gameObject, row, false).GetComponent<Text>();
+            foreach (Transform child in state.transform.Cast<Transform>().ToArray()) UnityEngine.Object.DestroyImmediate(child.gameObject);
+            state.name = "Stan";
+            state.raycastTarget = false;
+            state.alignment = TextAnchor.MiddleLeft;
+            state.fontSize = label.fontSize * 2 / 3;
+            RectTransform at = state.rectTransform;
+            at.anchorMin = at.anchorMax = new Vector2(0.5f, 0.5f);
+            at.pivot = new Vector2(0, 0.5f);
+            at.sizeDelta = new Vector2(400, 60);
+            at.anchoredPosition = new Vector2(StateColumn, 0);
+            var name = label.gameObject.AddComponent<CanvasGroup>();
+            var dim = state.gameObject.AddComponent<CanvasGroup>();
+            switches.Add(() =>
+            {
+                if (!state) return;
+                state.text = master.Text.Values[master.Index];
+                name.alpha = dim.alpha = master.Index == 0 ? Faded : 1;
+            });
         }
 
         private static MenuScreen BuildMod(string id, List<Option> options, MenuScreen parent)
@@ -249,7 +285,35 @@ namespace PikselytMenu
             var menu = screen.GetComponent<MenuScreen>();
             SetAction(menu.backButton, () => GoTo(parent), keepCancel: false);
             Finish(screen, controls, workshop);
+            Lock(screen.GetComponent<MenuButtonList>(), options, controls);
             return menu;
+        }
+
+        /// <summary>
+        /// Opcje wyłączonego moda blokuje sama gra, tak jak własne opcje zależne od innej (otherRequired):
+        /// są przygaszone, mysz ich nie łapie, a strzałki i pad je omijają.
+        /// </summary>
+        private static void Lock(MenuButtonList buttons, List<Option> options, List<Selectable> controls)
+        {
+            int master = options.FindIndex(o => o.Master == o);
+            if (master < 0) return;
+            foreach (object entry in Entries(buttons))
+            {
+                int i = controls.FindIndex(c => IsFor(entry, c));
+                if (i < 0 || i == master) continue;
+                Transform row = controls[i].transform;
+                while (row.parent.name != "Content") row = row.parent;
+                entryGroup.SetValue(entry, row.gameObject.AddComponent<CanvasGroup>());
+                entryRequired.SetValue(entry, controls[master]);
+            }
+            bool? shown = null;
+            switches.Add(() =>
+            {
+                bool off = options[master].Index == 0;
+                if (!buttons || shown == off) return;
+                shown = off;
+                buttons.SetupActive();
+            });
         }
 
         /// <summary>Kopia ekranu powstaje w wyłączonym obiekcie, żeby skrypty gry nie ruszyły, zanim nie zostanie przerobiona.</summary>

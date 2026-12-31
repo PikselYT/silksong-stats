@@ -68,12 +68,14 @@ namespace PikselytMenu
                 GUILayout.Label("<b>" + mod.Key + "</b>", new GUIStyle(GUI.skin.label) { richText = true });
                 foreach (Option o in mod)
                 {
+                    GUI.enabled = !o.Locked;
                     GUILayout.BeginHorizontal();
                     GUILayout.Label(o.Text.Label, GUILayout.Width(330));
                     if (GUILayout.Button(o.Text.Values[o.Index])) o.Set(o.Index + 1);
                     GUILayout.EndHorizontal();
                     string note = o.Text.Description;
                     if (note.Length > 0) GUILayout.Label(note, new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = true });
+                    GUI.enabled = true;
                 }
             }
             foreach (var c in conflicts)
