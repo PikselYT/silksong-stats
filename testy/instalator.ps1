@@ -108,6 +108,12 @@ try {
     Pop-Location
     Sprawdz "Odinstaluj.bat usuwa tylko nasz mod" (-not (Test-Path "$gra\BepInEx\plugins\ModA") -and (Test-Path "$gra\BepInEx\plugins\Cudzy\Cudzy.dll"))
 
+    $gra = Nowa-Gra "Patcher"
+    Uruchom "$a\install.ps1" @("-GameDir", $gra) | Out-Null
+    Zapisz "$gra\BepInEx\patchers\Cudzy.dll" "cudzy"
+    Uruchom "$gra\BepInEx\plugins\ModA\uninstall.ps1" @("-GameDir", $gra, "-RemoveBepInEx") | Out-Null
+    Sprawdz "cudzy plik w patchers zostaje razem z BepInEx" (-not (Test-Path "$gra\BepInEx\plugins\ModA") -and (Test-Path "$gra\BepInEx\patchers\Cudzy.dll") -and (Test-Path "$gra\winhttp.dll"))
+
     Write-Host "Odmowy"
     $gra = Nowa-Gra "Winhttp"; Zapisz "$gra\winhttp.dll" "cudzy"
     $w = Uruchom "$a\install.ps1" @("-GameDir", $gra)

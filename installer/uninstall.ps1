@@ -35,7 +35,8 @@ $otherMenu = (Test-Path -LiteralPath $plugins) -and (Get-ChildItem -LiteralPath 
 $menuConfig = Join-Path $bepInEx "config\$($Mod.menu.id).cfg"
 if (-not $otherMenu -and (Test-Path -LiteralPath $menuConfig)) { Remove-Item -LiteralPath $menuConfig -Force }
 
-$otherMods = (Test-Path -LiteralPath $plugins) -and (Get-ChildItem -LiteralPath $plugins -Force | Select-Object -First 1)
+# patchers to drugie miejsce, w którym BepInEx trzyma cudze mody
+$otherMods = $plugins, (Join-Path $bepInEx "patchers") | Where-Object { Test-Path -LiteralPath $_ } | Get-ChildItem -Force | Select-Object -First 1
 $ours = (Test-Path -LiteralPath $bepInEx) -and (Get-ChildItem -LiteralPath $bepInEx -Force -Filter ".installed_by_*" | Select-Object -First 1)
 if ($ours -and -not $otherMods) {
     $answer = if ($RemoveBepInEx) { "t" } elseif ($NoPause) { "n" } else { Read-Host (T "BepInEx wgrał nasz instalator, a innych modów nie ma. Usunąć go też? (t/N)" "BepInEx was added by our installer and no other mods are left. Remove it too? (y/N)") }

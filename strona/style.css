@@ -101,7 +101,7 @@ footer p{margin:0 0 .5rem;max-width:80ch}
   .gora img{aspect-ratio:1.12;object-position:86% 0}
   .gora::after{background:linear-gradient(180deg,transparent 70%,var(--otchlan));inset:0 0 auto;aspect-ratio:1.12}
   .gora-tekst{position:relative;left:0;top:0;width:auto;max-width:40rem;margin:-.4rem auto 0;padding-inline:var(--bok);text-align:center}
-  .akcja{justify-content:center}
+  .gora .akcja{justify-content:center}
   .gora .drobne{margin-inline:auto}
   .scena,.scena.odwrotnie,.instalacja,.menu-gry{grid-template-columns:minmax(0,1fr)}
   .scena{gap:1.6rem}
