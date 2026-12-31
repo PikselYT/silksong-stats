@@ -152,6 +152,11 @@ namespace PikselytMod
             if (alive) b.LastHp = b.Enemy.Health.hp; else b.LastHp = 0;
 
             Vector2 half = canvas.rect.size / 2;
+            // Przeciwnik poza kadrem nie ma paska: dosunięty do brzegu wyglądałby, jakby należał do nikogo.
+            Vector2 middle = OnCanvas(cam, b.Feet + new Vector3(0, (b.Above + b.Below) / 2, 0));
+            bool inView = Mathf.Abs(middle.x) <= half.x && Mathf.Abs(middle.y) <= half.y;
+            b.Bar.Root.gameObject.SetActive(inView);
+            if (!inView) return true;
             Vector2 at = OnCanvas(cam, b.Feet + new Vector3(0, b.Above, 0)) + new Vector2(0, 20);
             if (at.y > half.y - 60) at = OnCanvas(cam, b.Feet + new Vector3(0, b.Below, 0)) - new Vector2(0, 40); // nad głową nie ma miejsca
             at.x = Mathf.Clamp(at.x, -half.x + b.Bar.Width / 2 + 30, half.x - b.Bar.Width / 2 - 30);
