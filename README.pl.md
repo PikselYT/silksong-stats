@@ -86,6 +86,11 @@ Załóż [zgłoszenie](https://github.com/PikselYT/silksong-stats/issues) i poda
 
 Potrzebne są .NET SDK i gra z BepInEx 5: `powershell -ExecutionPolicy Bypass -File build.ps1 -GameDir "folder gry"`. Strona jest w `strona/` jako zwykły HTML.
 
+## Autorzy
+
+* **PikselYT:** pomysł, decyzje o wyglądzie i działaniu, sprawdzanie w grze.
+* **Claude (AI firmy Anthropic):** kod, napisy w grze i ich tłumaczenia, instalator, strona i automatyczne próby w grze.
+
 ## Licencja
 
 Kod: [MIT](LICENSE). Inne składniki: [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md). [Historia zmian](CHANGELOG.pl.md).
