@@ -7,7 +7,7 @@ using T = PikselytMod.Texts.T;
 
 namespace PikselytMod
 {
-    /// <summary>Pod opisem narzędzia i umiejętności: obrażenia na wszystkich poziomach torby albo igły, aktualne jasne.
+    /// <summary>Pod opisem narzędzia i umiejętności: obrażenia na wszystkich poziomach Zestawu Rzemieślniczego albo igły, aktualne jasne.
     /// Pokazuje tylko to, co gra trzyma jednoznacznie. Gdy wartości jest kilka albo może ją zmienić skrypt, nie dopisuje nic.</summary>
     [HarmonyPatch(typeof(InventoryItemTool), nameof(InventoryItemTool.Description), MethodType.Getter)]
     internal static class ToolText
