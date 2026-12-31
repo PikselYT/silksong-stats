@@ -140,7 +140,7 @@ try {
     $w = Uruchom $skrypt @("-Paczki", $wydanie)
     Sprawdz "nowa wersja wgrana, ustawienia zostają" ($w.Kod -eq 0 -and [IO.File]::ReadAllText($dll) -eq "mod 1.1.0" -and [IO.File]::ReadAllText($cfg) -eq "moje ustawienia")
     $w = Uruchom $skrypt @("-Paczki", $wydanie)
-    Sprawdz "druga próba: nic do zrobienia" ($w.Kod -eq 0 -and $w.Tekst -match "najnowsze")
+    Sprawdz "druga próba: nic do zrobienia" ($w.Kod -eq 0 -and $w.Tekst -match "najnowsze|latest release")
     }
 } finally { Remove-Item $praca -Recurse -Force -ErrorAction SilentlyContinue }
 

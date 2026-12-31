@@ -3,18 +3,24 @@
 # Bez tego na Windows z innym językiem komunikaty gubią polskie znaki.
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
 
+# Język: polski, gdy po polsku jest Windows albo ustawienia regionu. PIKSELYT_JEZYK=pl|en wymusza wybór.
+$Polski = if ($env:PIKSELYT_JEZYK) { $env:PIKSELYT_JEZYK -eq "pl" } else { "pl" -in [Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName, [Globalization.CultureInfo]::CurrentCulture.TwoLetterISOLanguageName }
+function T([string]$pl, [string]$en) { if ($Polski) { $pl } else { $en } }
+
 function Read-Mod([string]$dir) {
     return [IO.File]::ReadAllText((Join-Path $dir "mod.json"), [Text.Encoding]::UTF8) | ConvertFrom-Json
 }
 
+function Get-ModName { if (-not $Polski -and $Mod.nazwaEn) { $Mod.nazwaEn } else { $Mod.nazwa } }
+
 function Done([int]$code) {
-    if (-not $NoPause) { Read-Host "Naciśnij Enter, żeby zamknąć" | Out-Null }
+    if (-not $NoPause) { Read-Host (T "Naciśnij Enter, żeby zamknąć" "Press Enter to close") | Out-Null }
     exit $code
 }
 
 function Fail([string]$msg) {
     Write-Host ""
-    Write-Host "[BŁĄD] $msg" -ForegroundColor Red
+    Write-Host "$(T "[BŁĄD]" "[ERROR]") $msg" -ForegroundColor Red
     Done 1
 }
 
@@ -35,7 +41,7 @@ function Expand-ZipOverwrite([string]$zipPath, [string]$dest, [string]$allowed =
         foreach ($e in $zip.Entries) {
             if ($e.FullName.EndsWith('/')) { continue }
             $target = [IO.Path]::GetFullPath((Join-Path $dest $e.FullName))
-            if (-not $target.StartsWith($limit, [StringComparison]::OrdinalIgnoreCase)) { throw "Paczka zawiera plik spoza dozwolonego folderu: $($e.FullName)" }
+            if (-not $target.StartsWith($limit, [StringComparison]::OrdinalIgnoreCase)) { throw (T "Paczka zawiera plik spoza dozwolonego folderu: $($e.FullName)" "The package contains a file outside the allowed folder: $($e.FullName)") }
         }
         foreach ($e in $zip.Entries) {
             if ($e.FullName.EndsWith('/')) { continue }
@@ -87,7 +93,7 @@ function Get-GogDirs {
 function Find-GameDir {
     if ($GameDir) {
         if (Test-GameDir $GameDir) { return [IO.Path]::GetFullPath($GameDir) }
-        Fail "'$GameDir' nie wygląda na folder gry $($Mod.gra.nazwa)."
+        Fail (T "'$GameDir' nie wygląda na folder gry $($Mod.gra.nazwa)." "'$GameDir' does not look like the $($Mod.gra.nazwa) game folder.")
     }
     # skrypt w folderze gry albo w BepInEx\plugins\<mod>
     foreach ($d in $Here, [IO.Path]::GetFullPath((Join-Path $Here '..\..\..'))) { if (Test-GameDir $d) { return $d } }
@@ -101,16 +107,16 @@ function Find-GameDir {
 function Get-Game {
     $found = Find-GameDir
     if ($found) { return $found }
-    if ($NoPause) { Fail "Nie udało się znaleźć gry. Podaj folder: -GameDir `"ścieżka`"." }
-    Write-Host "Nie udało się znaleźć gry. Wskaż folder, w którym jest '$($Mod.gra.exe).exe'."
+    if ($NoPause) { Fail (T "Nie udało się znaleźć gry. Podaj folder: -GameDir `"ścieżka`"." "Could not find the game. Pass its folder: -GameDir `"path`".") }
+    Write-Host (T "Nie udało się znaleźć gry. Wskaż folder, w którym jest '$($Mod.gra.exe).exe'." "Could not find the game. Choose the folder that contains '$($Mod.gra.exe).exe'.")
     Add-Type -AssemblyName System.Windows.Forms
     $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-    $dlg.Description = "Wskaż folder gry (ten z plikiem $($Mod.gra.exe).exe)"
-    if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { Fail "Nie wybrano folderu." }
-    if (-not (Test-GameDir $dlg.SelectedPath)) { Fail "W tym folderze nie ma gry $($Mod.gra.nazwa)." }
+    $dlg.Description = (T "Wskaż folder gry (ten z plikiem $($Mod.gra.exe).exe)" "Choose the game folder (the one with $($Mod.gra.exe).exe)")
+    if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { Fail (T "Nie wybrano folderu." "No folder was chosen.") }
+    if (-not (Test-GameDir $dlg.SelectedPath)) { Fail (T "W tym folderze nie ma gry $($Mod.gra.nazwa)." "$($Mod.gra.nazwa) is not in this folder.") }
     return $dlg.SelectedPath
 }
 
 function Assert-GameClosed {
-    if (Get-Process -Name $Mod.gra.exe -ErrorAction SilentlyContinue) { Fail "Gra jest uruchomiona. Zamknij ją i spróbuj ponownie." }
+    if (Get-Process -Name $Mod.gra.exe -ErrorAction SilentlyContinue) { Fail (T "Gra jest uruchomiona. Zamknij ją i spróbuj ponownie." "The game is running. Close it and try again.") }
 }

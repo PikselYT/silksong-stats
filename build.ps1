@@ -90,6 +90,22 @@ INSTALACJA
 ODINSTALOWANIE
   Zamknij grę i uruchom Odinstaluj.bat z folderu BepInEx\plugins\$($Mod.folder) w grze.
 "@
+if ($Mod.nazwaEn) {
+    $czytaj = @"
+$($Mod.nazwaEn.ToUpper()) $($Mod.wersja) ($($Mod.gra.nazwa))
+
+INSTALL
+  Close the game, extract the whole archive and run Zainstaluj.bat.
+  If Windows shows a blue window: "More info", then "Run anyway".
+
+UNINSTALL
+  Close the game and run Odinstaluj.bat from BepInEx\plugins\$($Mod.folder) in the game folder.
+
+----------------------------------------
+
+$czytaj
+"@
+}
 if ($Mod.repo) { $czytaj += "`r`n`r`nAKTUALIZACJA`r`n  Zamknij grę i uruchom Aktualizuj.bat z tego samego folderu.`r`n`r`nStrona projektu: https://github.com/$($Mod.repo)" }
 Write-Text "$easy\CZYTAJ.txt" (($czytaj -replace "`r?`n", "`r`n") + "`r`n") $true
 New-Zip $easy "$release\$name.zip"

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
-using BepInEx.Bootstrap;
 using HarmonyLib;
 
 namespace PikselytMod
@@ -17,11 +16,20 @@ namespace PikselytMod
         private static void Postfix(ref string __result)
         {
             if (!Enabled || string.IsNullOrEmpty(__result)) return;
-            __result += "\n\n" + (Polish() ? "Obrażenia: " : "Damage: ") + Line(Levels(), PlayerData.instance.nailUpgrades);
+            __result += "\n\n" + Line(Texts.Get(Texts.T.Damage), Levels(), PlayerData.instance.nailUpgrades);
         }
 
-        internal static string Line(int[] values, int current) =>
-            string.Join(Dim + " / " + End, values.Select((v, i) => i == current ? v.ToString() : Dim + v + End).ToArray());
+        /// <summary>Tyle znaków mieści się w jednym wierszu opisu (najwęższe pole: umiejętności). Znak azjatycki liczy się za dwa.</summary>
+        private const int LineWidth = 33;
+
+        /// <summary>„Obrażenia: 5 / 9 / 13”. Gdy wiersz byłby za długi, a po japońsku zawsze (spacje w tym kroju są bardzo szerokie), ukośniki są bez odstępów.</summary>
+        internal static string Line(string label, int[] values, int current)
+        {
+            label += Texts.Get(Texts.T.Colon);
+            int width = (label + string.Join(" / ", values.Select(v => v.ToString()).ToArray())).Sum(c => c >= 0x2E80 ? 2 : 1);
+            string slash = width > LineWidth || Texts.Current == "ja" ? "/" : " / ";
+            return label + string.Join(Dim + slash + End, values.Select((v, i) => i == current ? v.ToString() : Dim + v + End).ToArray());
+        }
 
         /// <summary>Wartości podaje sama gra. Pyta o nie pusty, osobny obiekt PlayerData, więc zapis gracza jest nietknięty.</summary>
         internal static int[] Levels()
@@ -37,8 +45,5 @@ namespace PikselytMod
             }
             return levels = found.ToArray();
         }
-
-        internal static bool Polish() => Chainloader.PluginInfos.TryGetValue("pikselyt.silksong.pl", out var info) && (object)info.Instance != null
-            && info.Instance.Config.TryGetEntry<bool>("Spolszczenie", "Wlaczone", out var on) && on.Value;
     }
 }

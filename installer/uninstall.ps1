@@ -13,10 +13,10 @@ $Here = if ($From) { [IO.Path]::GetFullPath($From) } else { $scriptDir }
 $Mod = Read-Mod $scriptDir
 
 Write-Host ""
-Write-Host "=== Usuwanie: $($Mod.nazwa) ===" -ForegroundColor Cyan
+Write-Host "=== $(T "Usuwanie" "Uninstalling"): $(Get-ModName) ===" -ForegroundColor Cyan
 $game = Get-Game
 Assert-GameClosed
-Write-Host "Folder gry: $game"
+Write-Host (T "Folder gry: $game" "Game folder: $game")
 
 $bepInEx = Join-Path $game "BepInEx"
 $plugins = Join-Path $bepInEx "plugins"
@@ -25,7 +25,7 @@ Set-Location ([IO.Path]::GetTempPath())
 [Environment]::CurrentDirectory = [IO.Path]::GetTempPath()
 $toRemove = @((Join-Path $plugins $Mod.folder), (Join-Path $bepInEx "config\$($Mod.id).cfg"))
 foreach ($p in $toRemove) { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force } }
-Write-Host "Mod usunięty."
+Write-Host (T "Mod usunięty." "Mod removed.")
 
 # ustawienia wspólnego menu znikają z ostatnim modem, który je niósł
 $otherMenu = (Test-Path -LiteralPath $plugins) -and (Get-ChildItem -LiteralPath $plugins -Recurse -Filter "PikselytMenu.dll" | Select-Object -First 1)
@@ -35,16 +35,16 @@ if (-not $otherMenu -and (Test-Path -LiteralPath $menuConfig)) { Remove-Item -Li
 $otherMods = (Test-Path -LiteralPath $plugins) -and (Get-ChildItem -LiteralPath $plugins -Force | Select-Object -First 1)
 $ours = (Test-Path -LiteralPath $bepInEx) -and (Get-ChildItem -LiteralPath $bepInEx -Force -Filter ".installed_by_*" | Select-Object -First 1)
 if ($ours -and -not $otherMods) {
-    $answer = if ($RemoveBepInEx) { "t" } elseif ($NoPause) { "n" } else { Read-Host "BepInEx wgrał nasz instalator, a innych modów nie ma. Usunąć go też? (t/N)" }
+    $answer = if ($RemoveBepInEx) { "t" } elseif ($NoPause) { "n" } else { Read-Host (T "BepInEx wgrał nasz instalator, a innych modów nie ma. Usunąć go też? (t/N)" "BepInEx was added by our installer and no other mods are left. Remove it too? (y/N)") }
     if ($answer -match '^[tTyY]') {
         foreach ($item in 'winhttp.dll', 'doorstop_config.ini', '.doorstop_version', 'changelog.txt', 'BepInEx') {
             $p = Join-Path $game $item
             if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
         }
-        Write-Host "BepInEx usunięty."
+        Write-Host (T "BepInEx usunięty." "BepInEx removed.")
     }
-} else { Write-Host "BepInEx zostaje bez zmian." }
+} else { Write-Host (T "BepInEx zostaje bez zmian." "BepInEx stays unchanged.") }
 
 Write-Host ""
-Write-Host "Gotowe." -ForegroundColor Green
+Write-Host (T "Gotowe." "Done.") -ForegroundColor Green
 Done 0

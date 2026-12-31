@@ -27,7 +27,7 @@ namespace PikselytMenu
             try { GameTab.Install(); }
             catch (System.Exception e) { Log.Error("zakładka Mody nie działa z tą wersją gry, opcje są w panelu: " + e); }
 #endif
-            var key = Config.Bind("Menu", "Klawisz", KeyCode.F2, new ConfigDescription("Otwiera i zamyka panel z opcjami modów. Działa tylko wtedy, gdy w menu gry nie ma zakładki Mody.", null, "nazwa=Panel modów"));
+            var key = Config.Bind("Menu", "Klawisz", KeyCode.F2, new ConfigDescription("Otwiera i zamyka panel z opcjami modów. Działa tylko wtedy, gdy w menu gry nie ma zakładki Mody.", null, "nazwa=Panel modów", "nazwa.en=Mod panel"));
             // Osobny obiekt, bo gra potrafi posprzątać obiekt, na którym BepInEx trzyma mody.
             var go = new GameObject("PikselytMenu") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(go);

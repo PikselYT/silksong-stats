@@ -1,59 +1,38 @@
-# Statystyki
+# Stats
 
-Mod do gry Hollow Knight: Silksong. Pokazuje liczby, które gra trzyma dla siebie. Tylko odczytuje dane: nie zmienia rozgrywki ani zapisów.
+[Polski](README.pl.md)
 
-* **Zdrowie przeciwników:** pasek, liczba albo jedno i drugie nad głową trafionego wroga, a gdy tam brakuje miejsca, pod nogami. Znika po czterech sekundach.
-* **Zdrowie bossów:** szeroki pasek z imieniem na górze ekranu, przez całą walkę. Śpiący i nieaktywni przeciwnicy nie mają paska.
-* **Liczby obrażeń:** ile zdrowia naprawdę zabrało trafienie. Ciosy krytyczne są złote.
-* **Obrażenia igły:** pod opisem w ekwipunku, na każdym poziomie ulepszenia: 5 / 9 / 13 / 17 / 21. Aktualna wartość jest jasna, reszta wygaszona.
-* **Obrażenia narzędzi i umiejętności:** tak samo, dla pięciu poziomów ulepszenia torby, a przy umiejętnościach dla poziomów igły.
+A mod for Hollow Knight: Silksong. It shows the numbers the game keeps to itself. It only reads data: gameplay and saves are not changed.
 
-## Instalacja
+* **Enemy health:** a bar, a number or both above the enemy you hit, or below it when there is no room. Disappears after four seconds.
+* **Boss health:** a wide bar with the name at the top of the screen, for the whole fight. Sleeping and inactive enemies have no bar.
+* **Damage numbers:** how much health a hit really took. Critical hits are gold.
+* **Needle damage:** below the description in the inventory, at every upgrade level: 5 / 9 / 13 / 17 / 21. The current value is bright, the rest is dimmed.
+* **Tool and skill damage:** the same, for five pouch upgrade levels, and for needle levels in the case of skills.
 
-1. Pobierz `SilksongStatystyki-setup-<wersja>.exe` i uruchom go przy zamkniętej grze. Sam znajdzie grę w wersji Steam albo GOG.
-2. Windows pokaże niebieskie okno, bo plik nie ma płatnego podpisu: *Więcej informacji*, potem *Uruchom mimo to*.
+The mod follows the language of the game: English, German, Spanish, French, Italian, Portuguese, Russian, Japanese, Korean, Simplified and Traditional Chinese, and Polish with the [Polish translation](https://github.com/PikselYT/silksong-po-polsku). The texts use the vocabulary of the official translations but have not been checked by native speakers, so corrections are welcome.
 
-Wolisz widzieć, co uruchamiasz? Pobierz `SilksongStatystyki-<wersja>.zip`, wypakuj i uruchom `Zainstaluj.bat`. To ten sam instalator jako zwykły skrypt.
+## Installation
 
-Odinstalowanie: `Odinstaluj.bat` w folderze `BepInEx\plugins\SilksongStatystyki` w grze. Mod nie podmienia plików gry.
+1. Download `SilksongStatystyki-setup-<version>.exe` and run it with the game closed. It finds the Steam or GOG version on its own.
+2. Windows shows a blue window, because the file has no paid signature: *More info*, then *Run anyway*.
 
-## Ustawienia
+Prefer to see what you run? Download `SilksongStatystyki-<version>.zip`, unpack it and run `Zainstaluj.bat`. It is the same installer as a plain script.
 
-W grze: **Mody > Statystyki** w menu głównym albo **Opcje > Mody > Statystyki**, także z menu pauzy. Zmiana działa od razu.
+To remove the mod, run `Odinstaluj.bat` in `BepInEx\plugins\SilksongStatystyki` in the game folder. The mod does not replace game files.
 
-| Opcja | Domyślnie |
-|---|---|
-| **Zdrowie przeciwników** | Pasek |
-| **Zdrowie bossów** | Pasek |
-| **Liczby obrażeń** | Wyłączone |
-| **Obrażenia igły** | Włączone |
-| **Obrażenia narzędzi i umiejętności** | Włączone |
+## Settings
 
-Obrażenia w ekwipunku to wartość bazowa. Nie uwzględniają założonych dodatków (np. Woltowego Włókna), trucizny ani odporności
-konkretnego przeciwnika. Liczba dotyczy zawsze jednego trafienia. Umiejętności, które trafiają wiele razy, mają też sumę:
+In the game: **Mods > Stats** in the main menu or **Options > Mods > Stats**, also from the pause menu. Changes work at once.
 
-* „Cios (×5)” to obrażenia jednego trafienia i liczba trafień z jednego użycia, a „Łącznie” to ich suma. Liczba trafień jest zmierzona
-  na stojącym przeciwniku, więc ruchliwy wróg dostanie mniej, a przedłużona Burza Nici da więcej.
-* Runiczny Szał ma „Maks.”: dziewięć wybuchów pada w losowych miejscach, a w jednego przeciwnika trafiało w próbach od 4 do 6.
-* Ostry Grot po głównym ciosie dokłada trzy słabsze, już wliczone w „Łącznie”.
+Damage in the inventory is the base value. It does not include equipped tools, poison or the resistance of a given enemy. The number is always one hit. Skills that hit many times also show the total. The number of hits was measured on a standing enemy, so a moving one takes less.
 
-Przy Woltowych Naczyniach i Zastawiaczu Sideł podany jest wybuch, a przy Żądlącym Odłamku trafienie samej pułapki.
+Tools whose damage the game does not store clearly have no number.
 
-Bez liczby są narzędzia, których obrażeń gra nie trzyma jednoznacznie: Konchotnij, Igielna Fiolka, Pchli Napar, Wędka,
-Paciorkowe Działo, Dzwon Ochronny i oba Szponiaste Zwierciadła.
+## Tested
 
-Boss to przeciwnik, którego według dziennika łowcy wystarczy pokonać raz i który ma co najmniej 150 zdrowia. Pełne zdrowie to najwyższa wartość, jaką mod widział od pierwszego trafienia.
+31 December 2026, GOG 1.1.33502, BepInEx 5.4.23.6, Windows 11, together with the Polish translation. Damage of all 27 described tools and skills was compared with what the game passes to the enemy, at the highest pouch and needle level. Not tested: Steam, Linux, a longer game and bosses made of several parts.
 
-## Z innymi modami
+## Building
 
-Działa obok innych modów na BepInEx 5. Funkcje gry, które zmienia też inny mod, są wypisane w `Player.log`.
-
-## Sprawdzone
-
-31.12.2026, GOG 1.1.33502, BepInEx 5.4.23.6, Windows 11, razem ze spolszczeniem. Obrażenia wszystkich 27 opisanych narzędzi
-i umiejętności porównano z tym, co gra przekazuje przeciwnikowi, na najwyższym poziomie torby i igły. Nie sprawdzono: Steama, Linuksa, dłuższej gry
-i bossów z kilku części. Po klawiszu F3 ze spolszczenia opis igły zmienia język dopiero po ponownym zaznaczeniu.
-
-## Budowanie
-
-Potrzebne są .NET SDK i gra z BepInEx 5: `powershell -ExecutionPolicy Bypass -File build.ps1 -GameDir "folder gry"`.
+You need the .NET SDK and the game with BepInEx 5: `powershell -ExecutionPolicy Bypass -File build.ps1 -GameDir "game folder"`.

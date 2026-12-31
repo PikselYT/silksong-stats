@@ -1,7 +1,7 @@
 <Project>
   <!-- Biblioteki gry, których potrzebuje zakładka w jej menu. -->
   <ItemGroup>
-    <GameDll Include="Assembly-CSharp;UnityEngine.UI;UnityEngine.UIModule" />
+    <GameDll Include="Assembly-CSharp;TeamCherry.Localization;UnityEngine.UI;UnityEngine.UIModule" />
     <Reference Include="0Harmony"><HintPath>$(GameDir)/BepInEx/core/0Harmony.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

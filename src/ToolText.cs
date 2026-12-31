@@ -3,6 +3,7 @@ using System.Linq;
 using GlobalSettings;
 using HarmonyLib;
 using UnityEngine;
+using T = PikselytMod.Texts.T;
 
 namespace PikselytMod
 {
@@ -48,17 +49,15 @@ namespace PikselytMod
             var values = s.Nail
                 ? NeedleText.Levels().Select(n => Mathf.RoundToInt(n * s.Value)).ToArray()
                 : Enumerable.Range(0, KitLevels).Select(n => Mathf.RoundToInt(s.Value * (1f + n * Gameplay.ToolKitDamageIncrease))).ToArray();
-            bool polish = NeedleText.Polish();
             // Każda linijka musi się zmieścić w jednym wierszu: pole opisu ma stałą wysokość i ucina to, co wystaje, także aktualną wartość.
             bool many = Hits.TryGetValue(tool.name, out int hits);
             if (!many) hits = 1;
-            string text = (many ? (polish ? "Cios (×" : "Hit (×") + hits + "): " : Blast.Contains(tool.name) ? (polish ? "Wybuch: " : "Blast: ") : polish ? "Obrażenia: " : "Damage: ")
-                + NeedleText.Line(values, current);
+            string text = NeedleText.Line(many ? Texts.Get(T.Hit) + (Texts.Current == "ja" ? "" : " ") + "(×" + hits + ")" : Texts.Get(Blast.Contains(tool.name) ? T.Blast : T.Damage), values, current);
             bool lag = tool.Type == ToolItemType.Skill && s.LagHits > 0;
             if (!many && !lag) return text;
             var nail = NeedleText.Levels();
             var total = values.Select((v, i) => v * hits + (lag ? s.LagHits * (s.LagMultiplier > 0 ? Mathf.RoundToInt(nail[i] * s.LagMultiplier) : s.LagDamage) : 0)).ToArray();
-            return text + "\n" + (tool.name == Scattered ? (polish ? "Maks.: " : "Max: ") : polish ? "Łącznie: " : "Total: ") + NeedleText.Line(total, current);
+            return text + "\n" + NeedleText.Line(Texts.Get(tool.name == Scattered ? T.Max : T.Total), total, current);
         }
 
         private static bool Find(string tool, out Source found)

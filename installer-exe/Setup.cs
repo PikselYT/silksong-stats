@@ -35,8 +35,9 @@ static class Setup
         catch (Exception e)
         {
             Console.OutputEncoding = Encoding.UTF8;
-            Console.WriteLine("[BŁĄD] Instalator nie mógł się uruchomić: " + e.Message);
-            Console.WriteLine("Pobierz paczkę ZIP ze strony projektu i uruchom Zainstaluj.bat.");
+            bool polish = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName == "pl";
+            Console.WriteLine((polish ? "[BŁĄD] Instalator nie mógł się uruchomić: " : "[ERROR] The installer could not start: ") + e.Message);
+            Console.WriteLine(polish ? "Pobierz paczkę ZIP ze strony projektu i uruchom Zainstaluj.bat." : "Download the ZIP package from the project page and run Zainstaluj.bat.");
             Console.ReadLine();
             return 1;
         }

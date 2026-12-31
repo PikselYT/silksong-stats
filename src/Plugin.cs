@@ -2,6 +2,7 @@ using System;
 using BepInEx;
 using BepInEx.Configuration;
 using HarmonyLib;
+using T = PikselytMod.Texts.T;
 
 namespace PikselytMod
 {
@@ -33,11 +34,11 @@ namespace PikselytMod
         private void StartOverlay()
         {
             var health = Config.Bind("Walka", "ZdrowiePrzeciwnikow", HealthDisplay.Pasek, new ConfigDescription(
-                "Pojawia się nad trafionym przeciwnikiem i znika po kilku sekundach.", null, "nazwa=Zdrowie przeciwników", "wartosci=Wyłączone|Pasek|Liczba|Pasek i liczba"));
+                Texts.Polish(T.EnemiesInfo), null, Texts.Tags(T.Enemies, T.EnemiesInfo, T.Off, T.Bar, T.Number, T.Both)));
             var boss = Config.Bind("Walka", "ZdrowieBossow", HealthDisplay.Pasek, new ConfigDescription(
-                "Szeroki pasek z imieniem na górze ekranu, przez całą walkę.", null, "nazwa=Zdrowie bossów", "wartosci=Wyłączone|Pasek|Liczba|Pasek i liczba"));
+                Texts.Polish(T.BossesInfo), null, Texts.Tags(T.Bosses, T.BossesInfo, T.Off, T.Bar, T.Number, T.Both)));
             var damage = Config.Bind("Walka", "LiczbyObrazen", false, new ConfigDescription(
-                "Ile zdrowia zabrało trafienie. Ciosy krytyczne są złote.", null, "nazwa=Liczby obrażeń", "wartosci=Wyłączone|Włączone"));
+                Texts.Polish(T.NumbersInfo), null, Texts.Tags(T.Numbers, T.NumbersInfo, T.Off, T.On)));
             HitWatch.Install(harmony);
             Overlay.Install();
             Overlay.Health = health.Value;
@@ -51,7 +52,7 @@ namespace PikselytMod
         private void StartNeedle()
         {
             var needle = Config.Bind("Ekwipunek", "ObrazeniaIgly", true, new ConfigDescription(
-                "Pod opisem igły: obrażenia na każdym poziomie ulepszenia, aktualne wyróżnione.", null, "nazwa=Obrażenia igły", "wartosci=Wyłączone|Włączone"));
+                Texts.Polish(T.NeedleInfo), null, Texts.Tags(T.Needle, T.NeedleInfo, T.Off, T.On)));
             harmony.PatchAll(typeof(NeedleText));
             NeedleText.Enabled = needle.Value;
             needle.SettingChanged += (s, e) => NeedleText.Enabled = needle.Value;
@@ -60,7 +61,7 @@ namespace PikselytMod
         private void StartTools()
         {
             var tools = Config.Bind("Ekwipunek", "ObrazeniaNarzedzi", true, new ConfigDescription(
-                "Pod opisem narzędzi i umiejętności, na każdym poziomie ulepszenia, aktualne wyróżnione.", null, "nazwa=Obrażenia narzędzi i umiejętności", "wartosci=Wyłączone|Włączone"));
+                Texts.Polish(T.ToolsInfo), null, Texts.Tags(T.Tools, T.ToolsInfo, T.Off, T.On)));
             harmony.PatchAll(typeof(ToolText));
             ToolText.Enabled = tools.Value;
             tools.SettingChanged += (s, e) => ToolText.Enabled = tools.Value;

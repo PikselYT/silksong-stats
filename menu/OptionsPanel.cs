@@ -56,7 +56,7 @@ namespace PikselytMenu
             if (!open) return;
             float scale = Mathf.Max(1f, Screen.height / 1080f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-            window = GUILayout.Window(0x504B, window, Draw, "Mody");
+            window = GUILayout.Window(0x504B, window, Draw, OptionList.TabTitle);
         }
 
         private void Draw(int id)
@@ -72,14 +72,14 @@ namespace PikselytMenu
                     GUILayout.Label(o.Text.Label, GUILayout.Width(330));
                     if (GUILayout.Button(o.Text.Values[o.Index])) o.Set(o.Index + 1);
                     GUILayout.EndHorizontal();
-                    string note = o.Description + (o.Text.MayNeedRestart ? " (Zmiana może wymagać ponownego uruchomienia gry.)" : "");
+                    string note = o.Text.Description;
                     if (note.Length > 0) GUILayout.Label(note, new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = true });
                 }
             }
             foreach (var c in conflicts)
-                GUILayout.Label("Uwaga: klawisz " + c[0].Key + " mają ustawiony: " + string.Join(", ", c.Select(u => u.Mod + " (" + u.Option + ")").ToArray()));
+                GUILayout.Label((OptionList.Language == "pl" ? "Uwaga: klawisz " + c[0].Key + " mają ustawiony: " : "Note: the " + c[0].Key + " key is used by: ") + string.Join(", ", c.Select(u => u.Mod + " (" + u.Option + ")").ToArray()));
             GUILayout.EndScrollView();
-            if (GUILayout.Button("Zamknij (" + Hotkey.Value + ")")) SetOpen(false);
+            if (GUILayout.Button((OptionList.Language == "pl" ? "Zamknij (" : "Close (") + Hotkey.Value + ")")) SetOpen(false);
             GUI.DragWindow(new Rect(0, 0, 10000, 20));
         }
     }

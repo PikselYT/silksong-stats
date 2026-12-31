@@ -11,10 +11,18 @@ namespace PikselytMenu
     /// <summary>Jedno ustawienie moda, które da się przełączać po kolei.</summary>
     public sealed class Option
     {
-        public string Mod, ModId, Description;
-        public OptionText Text;
+        public string ModId;
+        internal string PluginName;
+        internal string[] ModTags;
         internal ConfigEntryBase Entry;
         internal object[] Raw;
+
+        // Czytane przy każdym użyciu, bo język może się zmienić w trakcie gry.
+        public string Mod => OptionText.ModName(ModTags, OptionList.Language) ?? PluginName;
+        public OptionText Text => OptionText.Read(Entry.Definition.Key, Entry.Description?.Tags, Raw.Select(v => v.ToString()).ToArray(), OptionList.Language, Entry.Description?.Description ?? "");
+
+        /// <summary>Tag "zakladka=": tytuł zakładki przy każdej wartości, czyli przy którym ustawieniu gra jest po polsku.</summary>
+        internal string[] Titles;
 
         public int Index => Math.Max(0, Array.IndexOf(Raw, Entry.BoxedValue));
         public void Set(int i) => Entry.BoxedValue = Raw[(i % Raw.Length + Raw.Length) % Raw.Length];
@@ -24,6 +32,27 @@ namespace PikselytMenu
     public static class OptionList
     {
         private const int MaxValues = 10;
+        private static Option language;
+
+        /// <summary>
+        /// Kod języka menu, taki sam jak języka gry. Spolszczenie (tag "zakladka=") podmienia angielską wersję gry,
+        /// więc polski jest wtedy, gdy gra jest ustawiona na angielski, a ono jest włączone. W grach bez własnej zakładki decyduje język systemu.
+        /// </summary>
+        public static string Language
+        {
+            get
+            {
+                bool polish = language != null && language.Titles[language.Index] == "Mody";
+#if GAME_TAB
+                string game = GameTab.Language;
+                return polish && game == "en" ? "pl" : game;
+#else
+                return polish || UnityEngine.Application.systemLanguage == UnityEngine.SystemLanguage.Polish ? "pl" : "en";
+#endif
+            }
+        }
+
+        public static string TabTitle => MenuText.Tab(Language);
 
         public static List<Option> Read()
         {
@@ -34,18 +63,17 @@ namespace PikselytMenu
                 if (raw == null || raw.Length < 2) continue;
                 options.Add(new Option
                 {
-                    ModId = id, Mod = mod, Entry = entry, Raw = raw, Description = entry.Description?.Description ?? "",
-                    Text = OptionText.Read(entry.Definition.Key, entry.Description?.Tags, raw.Select(v => v.ToString()).ToArray())
+                    ModId = id, PluginName = mod, Entry = entry, Raw = raw,
+                    Titles = OptionText.Read("", entry.Description?.Tags, raw.Select(v => v.ToString()).ToArray(), "pl").TabTitles
                 });
             }
+            foreach (var one in options.GroupBy(o => o.ModId))
+            {
+                string[] tags = one.SelectMany(o => o.Entry.Description?.Tags ?? new object[0]).OfType<string>().Where(t => t.StartsWith("mod.", StringComparison.Ordinal)).ToArray();
+                foreach (Option o in one) o.ModTags = tags;
+            }
+            language = options.FirstOrDefault(o => o.Titles != null);
             return options;
-        }
-
-        /// <summary>Nazwa zakładki: „Mody", chyba że mod zmieniający język gry podał inną.</summary>
-        public static string TabTitle(IEnumerable<Option> options)
-        {
-            Option o = options.FirstOrDefault(x => x.Text.TabTitles != null);
-            return o == null ? "Mody" : o.Text.TabTitles[o.Index];
         }
 
         /// <summary>Woła po każdej zmianie ustawień dowolnego moda, także klawiszem albo z kodu.</summary>
@@ -56,7 +84,7 @@ namespace PikselytMenu
         }
 
         public static List<List<KeyUse>> Conflicts() => KeyConflicts.Find(Entries().Where(e => IsKey(e.entry.SettingType))
-            .Select(e => new KeyUse { Mod = e.mod, Option = OptionText.Read(e.entry.Definition.Key, e.entry.Description?.Tags, new string[0]).Label, Key = KeyName(e.entry.BoxedValue) }));
+            .Select(e => new KeyUse { Mod = e.mod, Option = OptionText.Read(e.entry.Definition.Key, e.entry.Description?.Tags, new string[0], Language).Label, Key = KeyName(e.entry.BoxedValue) }));
 
         private static IEnumerable<(string id, string mod, ConfigEntryBase entry)> Entries()
         {

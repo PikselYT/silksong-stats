@@ -30,6 +30,9 @@ namespace PikselytMenu
 
         private static readonly Dictionary<MenuOptionHorizontal, Option> rows = new Dictionary<MenuOptionHorizontal, Option>();
         private static readonly List<Text> titles = new List<Text>();
+        /// <summary>Napisy, które trzeba podmienić po zmianie języka: nazwy modów, opcji i ich wartości.</summary>
+        private static readonly List<Action> texts = new List<Action>();
+        private static string shownLanguage;
         private static UIManager builtFor;
         private static MenuScreen gameOptions, optionsScreen, list;
         private static bool openingFromMain, listening;
@@ -40,7 +43,7 @@ namespace PikselytMenu
         public static void Install()
         {
             var harmony = new Harmony(MenuInfo.Id);
-            foreach (Type patch in new[] { typeof(MenuReady), typeof(OpenGameOptions), typeof(OpenOptions), typeof(OptionChanged) }) harmony.PatchAll(patch);
+            foreach (Type patch in new[] { typeof(MenuReady), typeof(OpenGameOptions), typeof(OpenOptions), typeof(OptionChanged), typeof(LanguageChanged) }) harmony.PatchAll(patch);
         }
 
         [HarmonyPatch(typeof(UIManager), "Start")]
@@ -91,6 +94,19 @@ namespace PikselytMenu
             }
         }
 
+        internal static string Language => TeamCherry.Localization.Language.CurrentLanguage().ToString().ToLowerInvariant();
+
+        [HarmonyPatch(typeof(TeamCherry.Localization.Language), "DoSwitch")]
+        private static class LanguageChanged
+        {
+            private static void Postfix()
+            {
+                if (!Active) return;
+                try { Refresh(); }
+                catch (Exception e) { Log.Error("nie da się zmienić języka menu modów: " + e); }
+            }
+        }
+
         /// <summary>Miejsce w UIManager, w którym jest teraz otwarta zakładka.</summary>
         private static MenuScreen Slot
         {
@@ -136,14 +152,18 @@ namespace PikselytMenu
         {
             foreach (var row in rows)
                 if (row.Key && row.Key.selectedOptionIndex != row.Value.Index) row.Key.SetOptionTo(row.Value.Index);
-            string title = OptionList.TabTitle(rows.Values);
-            foreach (Text t in titles) if (t) t.text = title;
+            if (shownLanguage == OptionList.Language) return;
+            shownLanguage = OptionList.Language;
+            foreach (Text t in titles) if (t) t.text = OptionList.TabTitle;
+            foreach (Action show in texts) show();
         }
 
         private static void Build(UIManager ui)
         {
             rows.Clear();
             titles.Clear();
+            texts.Clear();
+            shownLanguage = null;
             builtFor = ui;
             gameOptions = ui.gameOptionsMenuScreen;
             optionsScreen = ui.optionsMenuScreen;
@@ -177,7 +197,8 @@ namespace PikselytMenu
                 var button = row.GetComponentInChildren<MenuButton>(true);
                 SetAction(button, () => GoTo(target), keepCancel: false);
                 Text label = Unlocalized(button);
-                label.text = mod.First().Mod;
+                Option first = mod.First();
+                texts.Add(() => { if (label) label.text = first.Mod; });
                 label.horizontalOverflow = HorizontalWrapMode.Overflow;
                 buttons.Add(button);
             }
@@ -191,7 +212,8 @@ namespace PikselytMenu
         {
             GameObject screen = Copy(gameOptions.gameObject, id, out GameObject workshop);
             Remove<GameMenuOptions>(screen);
-            Title(screen).text = options[0].Mod;
+            Text heading = Title(screen);
+            texts.Add(() => { if (heading) heading.text = options[0].Mod; });
             Transform content = screen.transform.Find("Content");
             Transform pattern = content.Find("HudSetting");
             Transform[] old = content.Cast<Transform>().ToArray();
@@ -205,11 +227,19 @@ namespace PikselytMenu
                 control.menuSetting = null;
                 Remove<MenuSetting>(control.gameObject);
                 control.localizeText = false;
-                control.optionList = option.Text.Values;
                 control.selectedOptionIndex = option.Index;
                 control.cancelAction = CancelAction.GoToOptionsMenu; // w praktyce: naciśnij „wstecz" na otwartym ekranie
-                SetText(control.transform.Find("Menu Option Label"), option.Text.Label);
-                SetText(control.transform.Find("Description"), option.Text.MayNeedRestart ? option.Description + " (Zmiana może wymagać restartu gry.)" : option.Description);
+                Text name = Unlocalized(control.transform.Find("Menu Option Label")), description = Unlocalized(control.transform.Find("Description"));
+                control.optionList = option.Text.Values;
+                texts.Add(() =>
+                {
+                    if (!control) return;
+                    OptionText text = option.Text;
+                    name.text = text.Label;
+                    description.text = text.Description;
+                    control.optionList = text.Values;
+                    control.optionText.text = text.Values[option.Index];
+                });
                 rows[control] = option;
                 controls.Add(control);
             }
@@ -328,10 +358,10 @@ namespace PikselytMenu
             entriesField.SetValue(buttons, typed);
         }
 
-        private static void SetText(Transform t, string text)
+        private static Text Unlocalized(Transform t)
         {
             Remove<AutoLocalizeTextUI>(t.gameObject);
-            t.GetComponent<Text>().text = text;
+            return t.GetComponent<Text>();
         }
 
         private static void Remove<T>(GameObject from) where T : Component
