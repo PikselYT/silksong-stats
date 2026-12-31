@@ -4,7 +4,7 @@
 
 Mod do gry Hollow Knight: Silksong. Pokazuje zdrowie przeciwników i bossów, liczby obrażeń oraz obrażenia igły, narzędzi i umiejętności. Tylko odczytuje dane: nie zmienia rozgrywki ani zapisów.
 
-![Walka z bossem, na górze ekranu jego imię i szeroki pasek zdrowia](strona/img/boss.jpg)
+![Walka z bossem, na górze ekranu jego imię i szeroki pasek zdrowia](strona/img/boss-pl.jpg)
 
 | Cios krytyczny przy włączonych liczbach obrażeń | Obrażenia w ekwipunku |
 |---|---|
@@ -39,6 +39,10 @@ Odznacz *Statystyki* we wspólnym instalatorze albo uruchom `Odinstaluj.bat` z f
 ## Ustawienia
 
 W grze: **Mody > Statystyki** w menu głównym albo **Opcje > Mody > Statystyki**, także z menu pauzy. Zmiana działa od razu.
+
+![Ekran Statystyki w menu gry](strona/img/settings-pl.jpg)
+
+Na tym zrzucie liczby obrażeń są włączone.
 
 | Opcja | Wartości | Domyślnie |
 |---|---|---|

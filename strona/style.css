@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wartosci{max-width:96rem;margin-inline:auto;padding:0 var(--bok) clamp(2.5rem,7vh,4.5rem)}
 .wartosci h3{font-size:1.6rem}
 .wartosci .drobne{max-width:78ch}
-.ustawienia .drobne{max-width:none}
+.ustawienia .drobne{max-width:86ch;margin:1.8rem auto 0;text-align:center}
 .igly{display:none;flex-wrap:wrap;gap:.3rem 1.8rem;margin:1rem 0 0;padding:0;border:0}
 .js .igly{display:flex}
 .igly legend{padding:0;color:var(--kosc2);margin-bottom:.2rem}
@@ -69,7 +69,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .karty dd span.teraz{color:var(--kosc);font-weight:700}
 
 .ustawienia{background:linear-gradient(180deg,var(--gleb),var(--otchlan));padding:clamp(2.5rem,7vh,4.5rem) var(--bok)}
-.ustawienia>div{max-width:60rem;margin-inline:auto}
+.ustawienia>div{max-width:86rem;margin-inline:auto}
+.menu-gry{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}
 .ustawienia h2{text-align:center}
 .ustawienia .wstep{text-align:center;color:var(--kosc2);margin:.9rem auto 1.8rem;max-width:60ch}
 .opcje{margin:0}
@@ -102,14 +103,14 @@ footer p{margin:0 0 .5rem;max-width:80ch}
   .gora-tekst{position:relative;left:0;top:0;width:auto;max-width:40rem;margin:-.4rem auto 0;padding-inline:var(--bok);text-align:center}
   .akcja{justify-content:center}
   .gora .drobne{margin-inline:auto}
-  .scena,.scena.odwrotnie,.instalacja{grid-template-columns:minmax(0,1fr)}
+  .scena,.scena.odwrotnie,.instalacja,.menu-gry{grid-template-columns:minmax(0,1fr)}
   .scena{gap:1.6rem}
   .scena.odwrotnie .tekst{order:0}
   .scena p{max-width:60ch}
   .kadr{margin-inline:calc(-1*var(--bok));border-inline:0}
 }
 @media (max-width:600px){
-  .kadr:not(.ekw) img{aspect-ratio:1.25;object-fit:cover;object-position:38% 50%}
+  .scena .kadr:not(.ekw) img{aspect-ratio:1.25;object-fit:cover;object-position:38% 50%}
   .ekw{overflow:hidden}
   .ekw img{width:255%;max-width:none;margin-left:-155%}
   .opcje div{gap:0 1rem}

@@ -4,7 +4,7 @@
 
 A mod for Hollow Knight: Silksong. It shows enemy and boss health, damage numbers, and the damage of your needle, tools and skills. It only reads data: gameplay and saves are not changed.
 
-![Boss fight with the boss name and a wide health bar at the top of the screen](strona/img/boss.jpg)
+![Boss fight with the boss name and a wide health bar at the top of the screen](strona/img/boss-en.jpg)
 
 | Critical hit with damage numbers on | Damage in the inventory |
 |---|---|
@@ -39,6 +39,10 @@ Untick *Stats* in the shared installer, or run `Odinstaluj.bat` in `BepInEx\plug
 ## Settings
 
 In the game: **Mods > Stats** in the main menu or **Options > Mods > Stats**, also from the pause menu. Changes work at once.
+
+![The Stats screen in the game menu](strona/img/settings-en.jpg)
+
+In this screenshot damage numbers are turned on.
 
 | Option | Values | Default |
 |---|---|---|
